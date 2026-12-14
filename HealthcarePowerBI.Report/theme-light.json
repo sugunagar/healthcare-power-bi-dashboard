@@ -1,0 +1,38 @@
+{
+  "name": "Healthcare Light Professional",
+  "background": "#F4F7FA",
+  "foreground": "#1A2B4A",
+  "tableAccent": "#0E7490",
+  "dataColors": [
+    "#0E7490",
+    "#2563EB",
+    "#F97316",
+    "#059669",
+    "#D97706",
+    "#DC2626",
+    "#7C3AED",
+    "#0891B2"
+  ],
+  "textClasses": {
+    "callout": {
+      "color": "#1A2B4A",
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28
+    },
+    "header": {
+      "color": "#1A2B4A",
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12
+    },
+    "label": {
+      "color": "#5B6B82",
+      "fontFace": "Segoe UI",
+      "fontSize": 10
+    },
+    "title": {
+      "color": "#1A2B4A",
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 16
+    }
+  }
+}

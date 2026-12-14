@@ -1,0 +1,107 @@
+Medication_ID,Medication,Category,Form,Strength,Pack_Size
+M0001,Paracetamol,Analgesic,Tablets,500mg,10s strip
+M0002,Paracetamol,Analgesic,Tablets,500mg,100s bottle
+M0003,Paracetamol,Analgesic,Tablets,650mg,10s strip
+M0004,Paracetamol,Analgesic,Tablets,650mg,100s bottle
+M0005,Ibuprofen,Analgesic,Tablets,200mg,10s strip
+M0006,Ibuprofen,Analgesic,Tablets,200mg,100s bottle
+M0007,Ibuprofen,Analgesic,Tablets,400mg,10s strip
+M0008,Ibuprofen,Analgesic,Tablets,400mg,100s bottle
+M0009,Aspirin,Analgesic,Tablets,75mg,10s strip
+M0010,Aspirin,Analgesic,Tablets,75mg,100s bottle
+M0011,Aspirin,Analgesic,Tablets,150mg,10s strip
+M0012,Aspirin,Analgesic,Tablets,150mg,100s bottle
+M0013,Diclofenac,Analgesic,Tablets,50mg,10s strip
+M0014,Tramadol,Analgesic,Capsules,50mg,10s strip
+M0015,Amoxicillin,Antibiotic,Capsules,250mg,10s strip
+M0016,Amoxicillin,Antibiotic,Capsules,250mg,100s bottle
+M0017,Amoxicillin,Antibiotic,Capsules,500mg,10s strip
+M0018,Amoxicillin,Antibiotic,Capsules,500mg,100s bottle
+M0019,Azithromycin,Antibiotic,Tablets,250mg,6s strip
+M0020,Azithromycin,Antibiotic,Tablets,250mg,10s strip
+M0021,Azithromycin,Antibiotic,Tablets,500mg,6s strip
+M0022,Azithromycin,Antibiotic,Tablets,500mg,10s strip
+M0023,Ciprofloxacin,Antibiotic,Tablets,250mg,10s strip
+M0024,Ciprofloxacin,Antibiotic,Tablets,500mg,10s strip
+M0025,Doxycycline,Antibiotic,Capsules,100mg,10s strip
+M0026,Metronidazole,Antibiotic,Tablets,200mg,10s strip
+M0027,Metronidazole,Antibiotic,Tablets,400mg,10s strip
+M0028,Cephalexin,Antibiotic,Capsules,250mg,10s strip
+M0029,Cephalexin,Antibiotic,Capsules,500mg,10s strip
+M0030,Fluconazole,Antifungal,Tablets,150mg,4s strip
+M0031,Cetirizine,Antihistamine,Tablets,10mg,10s strip
+M0032,Cetirizine,Antihistamine,Tablets,10mg,100s bottle
+M0033,Loratadine,Antihistamine,Tablets,10mg,10s strip
+M0034,Fexofenadine,Antihistamine,Tablets,120mg,10s strip
+M0035,Fexofenadine,Antihistamine,Tablets,180mg,10s strip
+M0036,Chlorpheniramine,Antihistamine,Tablets,4mg,10s strip
+M0037,Metformin,Antidiabetic,Tablets,500mg,10s strip
+M0038,Metformin,Antidiabetic,Tablets,500mg,100s bottle
+M0039,Metformin,Antidiabetic,Tablets,850mg,10s strip
+M0040,Metformin,Antidiabetic,Tablets,850mg,100s bottle
+M0041,Metformin,Antidiabetic,Tablets,1000mg,10s strip
+M0042,Metformin,Antidiabetic,Tablets,1000mg,100s bottle
+M0043,Glimepiride,Antidiabetic,Tablets,1mg,10s strip
+M0044,Glimepiride,Antidiabetic,Tablets,2mg,10s strip
+M0045,Sitagliptin,Antidiabetic,Tablets,50mg,10s strip
+M0046,Sitagliptin,Antidiabetic,Tablets,100mg,10s strip
+M0047,Insulin Glargine,Antidiabetic,Injection,100IU/ml,3ml pen
+M0048,Atorvastatin,Cardiovascular,Tablets,10mg,10s strip
+M0049,Atorvastatin,Cardiovascular,Tablets,10mg,100s bottle
+M0050,Atorvastatin,Cardiovascular,Tablets,20mg,10s strip
+M0051,Atorvastatin,Cardiovascular,Tablets,20mg,100s bottle
+M0052,Atorvastatin,Cardiovascular,Tablets,40mg,10s strip
+M0053,Atorvastatin,Cardiovascular,Tablets,40mg,100s bottle
+M0054,Amlodipine,Cardiovascular,Tablets,2.5mg,10s strip
+M0055,Amlodipine,Cardiovascular,Tablets,5mg,10s strip
+M0056,Amlodipine,Cardiovascular,Tablets,10mg,10s strip
+M0057,Losartan,Cardiovascular,Tablets,25mg,10s strip
+M0058,Losartan,Cardiovascular,Tablets,50mg,10s strip
+M0059,Metoprolol,Cardiovascular,Tablets,25mg,10s strip
+M0060,Metoprolol,Cardiovascular,Tablets,50mg,10s strip
+M0061,Clopidogrel,Cardiovascular,Tablets,75mg,10s strip
+M0062,Enalapril,Cardiovascular,Tablets,5mg,10s strip
+M0063,Enalapril,Cardiovascular,Tablets,10mg,10s strip
+M0064,Salbutamol,Respiratory,Inhaler,100mcg,200 dose
+M0065,Budesonide,Respiratory,Inhaler,200mcg,200 dose
+M0066,Montelukast,Respiratory,Tablets,10mg,10s strip
+M0067,Ambroxol,Respiratory,Syrup,30mg/5ml,60ml bottle
+M0068,Ambroxol,Respiratory,Syrup,30mg/5ml,150ml bottle
+M0069,Omeprazole,Gastrointestinal,Capsules,20mg,10s strip
+M0070,Pantoprazole,Gastrointestinal,Tablets,40mg,10s strip
+M0071,Ranitidine,Gastrointestinal,Tablets,150mg,10s strip
+M0072,Domperidone,Gastrointestinal,Tablets,10mg,10s strip
+M0073,Vitamin C,Vitamins & Supplements,Tablets,500mg,10s strip
+M0074,Vitamin C,Vitamins & Supplements,Tablets,500mg,20s tube
+M0075,Vitamin C,Vitamins & Supplements,Tablets,1000mg,10s strip
+M0076,Vitamin C,Vitamins & Supplements,Tablets,1000mg,20s tube
+M0077,Vitamin D3,Vitamins & Supplements,Capsules,60000IU,4s strip
+M0078,Calcium + D3,Vitamins & Supplements,Tablets,500mg,10s strip
+M0079,Iron + Folic Acid,Vitamins & Supplements,Tablets,100mg,10s strip
+M0080,Multivitamin,Vitamins & Supplements,Tablets,standard,10s strip
+M0081,Multivitamin,Vitamins & Supplements,Tablets,standard,30s bottle
+M0082,Zinc,Vitamins & Supplements,Tablets,50mg,10s strip
+M0083,Clotrimazole,Dermatological,Cream,1%,30g tube
+M0084,Mupirocin,Dermatological,Ointment,2%,15g tube
+M0085,Ondansetron,Other,Tablets,4mg,10s strip
+M0086,Gabapentin,Other,Capsules,300mg,10s strip
+M0087,Sertraline,Other,Tablets,50mg,10s strip
+M0088,Thyroxine,Other,Tablets,50mcg,10s strip
+M0089,Thyroxine,Other,Tablets,100mcg,10s strip
+M0090,Prednisolone,Other,Tablets,5mg,10s strip
+M0091,Prednisolone,Other,Tablets,10mg,10s strip
+M0092,Albendazole,Other,Tablets,400mg,1s strip
+M0093,ORS,Other,Sachets,standard,10s box
+M0094,Carboxymethylcellulose,Other,Eye Drops,0.5%,10ml bottle
+M0095,Paracetamol Syrup,Analgesic,Syrup,120mg/5ml,60ml bottle
+M0096,Amoxicillin Syrup,Antibiotic,Syrup,125mg/5ml,60ml bottle
+M0097,Cetirizine Syrup,Antihistamine,Syrup,5mg/5ml,60ml bottle
+M0098,Cough Syrup,Respiratory,Syrup,standard,100ml bottle
+M0099,Insulin Aspart,Antidiabetic,Injection,100IU/ml,3ml pen
+M0100,Gliclazide,Antidiabetic,Tablets,40mg,10s strip
+M0101,Gliclazide,Antidiabetic,Tablets,80mg,10s strip
+M0102,Rosuvastatin,Cardiovascular,Tablets,10mg,10s strip
+M0103,Rosuvastatin,Cardiovascular,Tablets,20mg,10s strip
+M0104,Telmisartan,Cardiovascular,Tablets,40mg,10s strip
+M0105,Levocetirizine,Antihistamine,Tablets,5mg,10s strip
+M0106,Dexamethasone,Other,Tablets,0.5mg,10s strip

@@ -1,0 +1,15 @@
+# Power BI project artefacts and local caches
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+# Raw CMS source files (618 MB) — download source only, never loaded into Power BI
+data/synpuf_raw/
+# Python caches and bytecode
+__pycache__/
+*.pyc
+# macOS metadata
+.DS_Store
+# Preview scratch files (rendered preview screenshots / scratch output —
+# previews are never the working report and do not belong in the repo)
+preview/
+preview-scratch/
+*-preview.html
