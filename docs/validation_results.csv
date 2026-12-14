@@ -1,0 +1,99 @@
+check_id,category,description,actual,expected,unit,severity,status,detail
+rows_Dim_Patient,row_counts,Row count: Dim_Patient,112754,112754,rows,critical,PASS,
+rows_Fact_Admissions,row_counts,Row count: Fact_Admissions,66773,66773,rows,critical,PASS,
+rows_Dim_Hospital,row_counts,Row count: Dim_Hospital,2675,2675,rows,critical,PASS,
+rows_Fact_FollowUp,row_counts,Row count: Fact_FollowUp,54507,54507,rows,critical,PASS,
+rows_Fact_Prescriptions,row_counts,Row count: Fact_Prescriptions,200000,200000,rows,critical,PASS,
+rows_Fact_DrugCost_Monthly,row_counts,Row count: Fact_DrugCost_Monthly,36,36,rows,critical,PASS,
+rows_Fact_Inventory,row_counts,Row count: Fact_Inventory,106,106,rows,critical,PASS,
+rows_Fact_Sales_Monthly,row_counts,Row count: Fact_Sales_Monthly,1272,1272,rows,critical,PASS,
+rows_Dim_Medication,row_counts,Row count: Dim_Medication,106,106,rows,critical,PASS,
+rows_Dim_Supplier,row_counts,Row count: Dim_Supplier,8,8,rows,critical,PASS,
+rows_Dim_Date,row_counts,Row count: Dim_Date (2007-11-01 -> 2026-12-31),7001,7001,rows,critical,PASS,"Expected = calendar days in range, inclusive."
+dim_date_starts_2007,row_counts,Dim_Date starts 2007-11-01 or earlier (v3 fix for the 226 pre-2008 admissions),2007-11-01,2007-11-01,date,info,PASS,"v1 Dim_Date started 2008-01-01, orphaning 226 admissions. Expect DIFFERS on v1 data; PASS once the v3 extended Dim_Date (2007-11-01 -> 2026-12-31, 7,001 rows) is in place."
+rows_Dim_Month,row_counts,Row count: Dim_Month,230,230,rows,critical,PASS,
+dup_claim_id,duplicates,Duplicate Claim_ID values in Fact_Admissions (extra rows),68,68,ids,critical,PASS,"Same Claim_ID, different provider/dates/payments: split/ transfer claim segments. Grain is NOT one row per Claim_ID."
+dup_patient_admit,duplicates,"Duplicate (Patient_ID, Admit_Date) pairs in Fact_Admissions",160,160,pairs,critical,PASS,Same patient admitted twice on the same date (overlapping/transfer stays).
+dup_patient_discharge_adm,duplicates,"Duplicate (Patient_ID, Discharge_Date) keys in Fact_Admissions",264,264,keys,critical,PASS,Breaks the only available follow-up join key.
+dup_patient_discharge_fu,duplicates,"Duplicate (Patient_ID, Discharge_Date) keys in Fact_FollowUp",236,236,keys,critical,PASS,"54,507 rows -> 54,271 unique keys; table is not unique on its stated grain."
+dup_patient_dim,duplicates,Duplicate Patient_ID in Dim_Patient,0,0,ids,critical,PASS,
+dup_provider_dim,duplicates,Duplicate Provider_Number in Dim_Hospital,0,0,ids,critical,PASS,
+dup_sku,duplicates,Duplicate SKU_ID in Fact_Inventory,0,0,ids,critical,PASS,
+dup_med_month,duplicates,"Duplicate (Medication_ID, Month) in Fact_Sales_Monthly",0,0,pairs,critical,PASS,
+dup_date,duplicates,Duplicate Date in Dim_Date,0,0,dates,critical,PASS,
+missing_primary_dx,missing_values,NULL Primary_Diagnosis in Fact_Admissions,95,95,rows,info,PASS,99.86% complete.
+missing_admitting_dx,missing_values,NULL Admitting_Diagnosis in Fact_Admissions,599,599,rows,info,PASS,99.10% complete.
+null_days_to_next,missing_values,NULL Days_To_Next_Admission in Fact_Admissions,37780,37780,rows,info,PASS,"STRUCTURAL, not a defect: last admission per patient (37,780 rows = distinct-patient count). DAX treats them as 'not readmitted'."
+missing_other_Dim_Patient,missing_values,NULLs in all other columns of Dim_Patient,0,0,cells,critical,PASS,Only Fact_Admissions has any missing values at all.
+missing_other_Fact_Admissions,missing_values,NULLs in all other columns of Fact_Admissions,0,0,cells,info,PASS,Only Fact_Admissions has any missing values at all.
+missing_other_Dim_Hospital,missing_values,NULLs in all other columns of Dim_Hospital,0,0,cells,critical,PASS,Only Fact_Admissions has any missing values at all.
+missing_other_Fact_FollowUp,missing_values,NULLs in all other columns of Fact_FollowUp,0,0,cells,critical,PASS,Only Fact_Admissions has any missing values at all.
+missing_other_Fact_Prescriptions,missing_values,NULLs in all other columns of Fact_Prescriptions,0,0,cells,critical,PASS,Only Fact_Admissions has any missing values at all.
+missing_other_Fact_DrugCost_Monthly,missing_values,NULLs in all other columns of Fact_DrugCost_Monthly,0,0,cells,critical,PASS,Only Fact_Admissions has any missing values at all.
+missing_other_Fact_Inventory,missing_values,NULLs in all other columns of Fact_Inventory,0,0,cells,critical,PASS,Only Fact_Admissions has any missing values at all.
+missing_other_Fact_Sales_Monthly,missing_values,NULLs in all other columns of Fact_Sales_Monthly,0,0,cells,critical,PASS,Only Fact_Admissions has any missing values at all.
+missing_other_Dim_Medication,missing_values,NULLs in all other columns of Dim_Medication,0,0,cells,critical,PASS,Only Fact_Admissions has any missing values at all.
+missing_other_Dim_Supplier,missing_values,NULLs in all other columns of Dim_Supplier,0,0,cells,critical,PASS,Only Fact_Admissions has any missing values at all.
+discharge_before_admit,dates_values,Discharge_Date < Admit_Date,0,0,rows,critical,PASS,
+los_negative,dates_values,LOS_Days < 0,0,0,rows,critical,PASS,
+los_zero,dates_values,LOS_Days = 0 (utilization days),2266,2266,rows,info,PASS,"Only 261 of these have a calendar date difference of 0; 2,005 claim 0 utilization days for multi-day stays."
+los_ne_calendar,dates_values,LOS_Days != calendar days (Discharge - Admit),3596,3596,rows,info,PASS,"LOS is CLM_UTLZTN_DAY_CNT (utilization days), not calendar days. Mean LOS 5.61 utilization vs 5.72 calendar days."
+payments_le_zero,dates_values,Claim_Payment <= $0,2215,2215,rows,info,PASS,"2,160 exactly $0; 55 negative."
+payments_zero,dates_values,Claim_Payment = $0 exactly,2160,2160,rows,info,PASS,
+payments_negative,dates_values,Claim_Payment < $0,55,55,rows,info,PASS,"Minimum -$8,000 (1 row). Probably adjustments/denied claims - undocumented. Finance review required."
+payment_min,dates_values,Minimum Claim_Payment,-8000.0,-8000.0,USD,info,PASS,
+payments_at_cap,dates_values,"Claim_Payment = $57,000 (maximum = p99: point mass at the cap)",679,679,rows,info,PASS,"Payments look top-coded at $57,000. p50 $7,000, p90 $19,000, p95 $29,000."
+admit_outside_dim_date,dates_values,Admissions with Admit_Date outside the Dim_Date range,0,0,rows,critical,PASS,"The 226 late-2007 admissions (min Admit_Date 2007-11-27) are systematically different: avg payment $12,473, avg LOS 11.9 utilization days. v3 fixes this by extending Dim_Date."
+fu_after_discharge,dates_values,FollowUp_Date <= Discharge_Date,0,0,rows,critical,PASS,
+fu_days_gt_90,dates_values,"Days_To_FollowUp > 90 days (prep comment said 'within 90 days', but v1 code enforced no cap)",16157,16157,rows,info,PASS,"Mean 87.6 days, median 46 days, max 970 days."
+los_max,dates_values,Maximum LOS_Days (utilization days),136,136,days,info,PASS,"Long tail; p99 = 32 days, median = 4 days."
+ri_adm_patient,referential_integrity,Admissions whose Patient_ID is not in Dim_Patient,818,818,rows,critical,PASS,"482 distinct patients. Patients in the claims files but absent from the 2010 Beneficiary Summary. Their readmission rate is 12.22%, the highest of any group, and DAX chronic measures silently exclude them from both sides."
+ri_adm_patient_distinct,referential_integrity,Distinct missing patients in Fact_Admissions,482,482,patients,critical,PASS,
+ri_fu_patient,referential_integrity,Follow-ups whose Patient_ID is not in Dim_Patient,602,602,rows,critical,PASS,
+ri_rx_patient,referential_integrity,Prescriptions whose Patient_ID is not in Dim_Patient,2063,2063,rows,critical,PASS,
+ri_rx_patient_distinct,referential_integrity,Distinct missing patients in Fact_Prescriptions,1013,1013,patients,critical,PASS,
+ri_sales_med,referential_integrity,Sales rows with Medication_ID not in Dim_Medication,0,0,rows,critical,PASS,
+ri_inv_med,referential_integrity,Inventory rows with Medication_ID not in Dim_Medication,0,0,rows,critical,PASS,
+ri_inv_supplier,referential_integrity,Inventory rows with Supplier not in Dim_Supplier,0,0,rows,critical,PASS,
+ri_fu_keys_in_adm,referential_integrity,"Follow-up (Patient_ID, Discharge_Date) keys with no matching admission",0,0,keys,critical,PASS,
+recon_claim_total,reconciliation,Total Claim_Payment,639260180.0,639260180.0,USD,critical,PASS,
+recon_avg_claim,reconciliation,Average Claim_Payment,9573.63,9573.63,USD,critical,PASS,
+recon_avg_per_admitted_patient,reconciliation,"Avg claim cost per ADMITTED patient (total / 37,780)",16920.6,16920.6,USD,critical,PASS,
+recon_drug_total,reconciliation,Total Drug Cost (SAMPLE: 3.6% of PDE rows),12220640.0,12220640.0,USD (sample),critical,PASS,
+recon_patient_pay,reconciliation,Total Patient Pay (Sample),2051590.0,2051590.0,USD (sample),critical,PASS,
+recon_dcm_fills,reconciliation,Fact_DrugCost_Monthly Fills minus Fact_Prescriptions rows,0,0,rows,critical,PASS,Fact_DrugCost_Monthly duplicates Fact_Prescriptions aggregates; keep it only as a Dim_Month-related summary.
+recon_dcm_cost,reconciliation,Fact_DrugCost_Monthly Total_Cost minus Fact_Prescriptions Total_Drug_Cost,0.0,0.0,USD,critical,PASS,
+recon_dcm_pay,reconciliation,Fact_DrugCost_Monthly Patient_Pay minus Fact_Prescriptions Patient_Pay,0.0,0.0,USD,critical,PASS,
+recon_inventory_value,reconciliation,Inventory value (Current_Stock x Unit_Cost),1813120.25,1813120.25,USD,critical,PASS,
+recon_pharmacy_revenue,reconciliation,Total pharmacy revenue (Fact_Sales_Monthly),20030677.72,20030677.72,USD,critical,PASS,
+recon_pharmacy_cost,reconciliation,Total pharmacy cost (Fact_Sales_Monthly),12932980.25,12932980.25,USD,critical,PASS,
+readm_negative_gaps,readmission,Admissions with a NEGATIVE Days_To_Next_Admission (next stay starts before this discharge: overlapping stays / transfers),1875,1875,rows,info,PASS,"The readmission flag requires gap >= 0, so all 1,875 are counted as NOT readmitted."
+readm_zero_gaps,readmission,Admissions with a 0-day gap (readmitted on discharge day),290,290,rows,info,PASS,Counted as readmitted. Same-day transfers and true readmissions are conflated.
+readm7_adjusted,readmission,Censoring-adjusted 7-day readmission rate (2133/66686 eligible discharges),3.2,3.2,%,critical,PASS,Denominator restricted to Discharge_Date <= 2010-12-24 so every counted discharge had a full 7-day window inside the data.
+readm14_adjusted,readmission,Censoring-adjusted 14-day readmission rate (3746/66625 eligible discharges),5.62,5.62,%,critical,PASS,Denominator restricted to Discharge_Date <= 2010-12-17 so every counted discharge had a full 14-day window inside the data.
+readm30_adjusted,readmission,Censoring-adjusted 30-day readmission rate (6713/66460 eligible discharges),10.1,10.1,%,critical,PASS,Denominator restricted to Discharge_Date <= 2010-12-01 so every counted discharge had a full 30-day window inside the data.
+readm30_naive,readmission,"Naive 30-day readmission rate (stored flag, all discharges)",10.05,10.05,%,info,PASS,"v3 reports the adjusted 10.10%, not this naive figure."
+fu_eligible_discharges,follow_up,Eligible discharges (Discharge_Date <= 2010-12-01),66460,66460,discharges,critical,PASS,
+fu_corrected_numerator,follow_up,Eligible discharges with a within-30-day follow-up (deduplicated join keys),20569,20569,discharges,critical,PASS,
+fu_corrected_rate,follow_up,CORRECTED 30-day follow-up rate (headline v3 KPI),30.9,30.9,%,critical,PASS,"Exact value 30.95% (20,569/66,460), reported as 30.9% at one decimal place, matching the audit. Old 37.9% used COUNTROWS(Fact_FollowUp) = 54,507 as the denominator (only discharges with ANY later visit). Correct denominator = all eligible discharges (66,460)."
+fu_naive_rate,follow_up,"Naive follow-up rate as the old DAX computed it (20,683 / 54,507)",37.95,37.95,%,info,PASS,Reproduces the old (wrong) 37.9%. Shown only to prove the bug; do not ship.
+fu_after_readmission,follow_up,Follow-up rows whose visit falls on/after the patient's next admission date (grain flaw: the 'follow-up' may be a visit during/after a readmission),10986,,rows,info,INFO,"Audit: 10,464 of 26,561 unique follow-ups with a subsequent admission (39.4%). This run counts rows, not unique keys; see docs/METHODOLOGY.md."
+inv_negative_stock,inventory,SKUs with negative Current_Stock,0,0,SKUs,critical,PASS,
+inv_zero_daily_sales,inventory,SKUs with zero Avg_Daily_Sales,0,0,SKUs,critical,PASS,
+inv_expired,inventory,SKUs already expired as of snapshot 2026-11-04,0,0,SKUs,info,PASS,
+inv_needing_reorder,inventory,SKUs Needing Reorder (DaysOfStock < 7 and stock > 0),14,14,SKUs,critical,PASS,"v2 build guide said 4; the measure returns 14. 4 is the top-4 by urgency, not the measure result."
+inv_below_reorder,inventory,SKUs Below Reorder Level (Current_Stock < Reorder_Level),29,29,SKUs,info,PASS,The DAX ReorderQty ignores Reorder_Level (it uses Avg_Daily_Sales x 30). Two competing reorder logics.
+inv_expiring_90d,inventory,SKUs expiring within 90 days of snapshot,9,9,SKUs,critical,PASS,"One of the 9 (Zinc 50mg) is already a stockout (stock 0, $0 at risk)."
+inv_expiring_value_90d,inventory,Stock value expiring within 90 days,89036.77,89036.77,USD,critical,PASS,
+inv_reorder_value,inventory,"Reorder Value (ReorderQty x Unit_Cost, 30 days of cover)",223887.99,,USD,info,INFO,
+inv_stockouts,inventory,Stockout SKUs (Current_Stock = 0),3,3,SKUs,info,PASS,
+inv_health_healthy,inventory,Stock health: Healthy (snapshot 2026-11-04),62,62,SKUs,info,PASS,"Anchored to Snapshot_Date. v1/v2 used TODAY(), so these counts drifted on every refresh (Low Stock 24 -> 23 between 2026-11-04 and 2026-11-09)."
+inv_health_low_stock,inventory,Stock health: Low Stock (snapshot 2026-11-04),24,24,SKUs,info,PASS,"Anchored to Snapshot_Date. v1/v2 used TODAY(), so these counts drifted on every refresh (Low Stock 24 -> 23 between 2026-11-04 and 2026-11-09)."
+inv_health_expiring_soon,inventory,Stock health: Expiring Soon (snapshot 2026-11-04),8,8,SKUs,info,PASS,"Anchored to Snapshot_Date. v1/v2 used TODAY(), so these counts drifted on every refresh (Low Stock 24 -> 23 between 2026-11-04 and 2026-11-09)."
+inv_health_slow_moving,inventory,Stock health: Slow Moving (snapshot 2026-11-04),9,9,SKUs,info,PASS,"Anchored to Snapshot_Date. v1/v2 used TODAY(), so these counts drifted on every refresh (Low Stock 24 -> 23 between 2026-11-04 and 2026-11-09)."
+inv_health_stockout,inventory,Stock health: Stockout (snapshot 2026-11-04),3,3,SKUs,info,PASS,"Anchored to Snapshot_Date. v1/v2 used TODAY(), so these counts drifted on every refresh (Low Stock 24 -> 23 between 2026-11-04 and 2026-11-09)."
+pde_sample_fraction,sampling_coverage,"Prescription table as a share of raw PDE rows (200,000 / 5,552,421)",3.6,3.6,%,info,PASS,"Total Drug Cost $12,220,640 is a SAMPLE total. Implied full-population total ~$339M (estimate only: $12.22M / 0.036). Label every drug-cost figure '(Sample)'."
+rx_zero_cost_rows,sampling_coverage,Sampled Rx rows with Total_Drug_Cost = $0,19866,19866,rows,info,PASS,9.9% of sampled fills cost $0 in the data.
+rx_2010_thinning,sampling_coverage,"Sampled Rx rows in 2010 (vs 77,839 in 2009)",50410,50410,rows,info,PASS,2010 thins out in every source file. Do not present 2010 trends as real trends.
+adm_dec2010,sampling_coverage,"Admissions in Dec 2010 (vs 1,535-2,588/month in 2008)",257,257,admissions,info,PASS,"Raw outpatient volume falls every month in 2010 (Jan 22,594 -> Dec 6,812 claims). Coverage artefact, not a care pattern."
+fu_coverage_2010,sampling_coverage,"Share of eligible 2010 discharges with ANY later follow-up record (2008: 96.0%, 2009: 86.5%)",45.4,45.4,%,info,PASS,"The 2010 follow-up collapse (18.1% rate) is a coverage artefact. 2008-2009 only: 34.5% (18,208/52,843)."

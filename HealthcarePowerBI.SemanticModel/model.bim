@@ -1,0 +1,2259 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "SyntheticData",
+        "value": "ALL patient data is SYNTHETIC: CMS DE-SynPUF Sample 1, synthetic Medicare beneficiaries, claims 2008-2010. ALL pharmacy data is independently GENERATED synthetic data (seed 42, snapshot 2026-11-04). Nothing in this model is real patient or real store data."
+      },
+      {
+        "name": "PatientPharmacySeparation",
+        "value": "Patient tables (Dim_Patient, Fact_Admissions, Fact_FollowUp, Fact_Prescriptions) and pharmacy tables (Dim_Medication, Dim_Supplier, Fact_Inventory, Fact_Sales_Monthly) are NEVER joined at patient level - the pharmacy data is store data, not these patients' prescriptions. The two halves share only Dim_Date / Dim_Month. No relationship connects them."
+      },
+      {
+        "name": "AuditBasis",
+        "value": "Numbers in measure descriptions are the audit's recomputed numbers ONLY (~/workspace/powerbi-healthcare-v2/audit/AUDIT_REPORT.md, 2026-11-09). Labels: AUDIT-VERIFIED = recomputed exactly; AUDIT-CORRECTED = v2 value was wrong and this is the corrected value."
+      },
+      {
+        "name": "DataFolderSetup",
+        "value": "Data comes from ONE Text parameter 'DataFolder' (see its default value). On first open in Power BI Desktop, change the parameter value (and Data Source Settings, same folder) to the folder holding the 12 CSVs. Do NOT edit individual partition M code."
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Dim_Date\",\"Dim_Patient\",\"Dim_Hospital\",\"Fact_Admissions\",\"Fact_FollowUp\",\"Fact_Prescriptions\",\"Fact_DrugCost_Monthly\",\"Dim_Medication\",\"Dim_Supplier\",\"Fact_Inventory\",\"Fact_Sales_Monthly\",\"Dim_Month\",\"DataFolder\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "dataSources": [
+      {
+        "name": "C:\\powerbi-healthcare-v3\\data",
+        "connectionDetails": {
+          "address": {
+            "path": "C:\\powerbi-healthcare-v3\\data"
+          },
+          "protocol": "folder"
+        },
+        "credential": {
+          "AuthenticationKind": "Anonymous",
+          "kind": "Folder",
+          "path": "C:\\powerbi-healthcare-v3\\data"
+        },
+        "type": "structured"
+      }
+    ],
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"C:\\\\powerbi-healthcare-v3\\\\HealthcarePowerBI.SemanticModel\\\\data\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "32d83566-7e71-4074-9696-7fb590155fb0"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Fact_Admissions_Patient_ID_Dim_Patient_Patient_ID",
+        "fromColumn": "Patient_ID",
+        "fromTable": "Fact_Admissions",
+        "toColumn": "Patient_ID",
+        "toTable": "Dim_Patient"
+      },
+      {
+        "name": "Fact_FollowUp_Patient_ID_Dim_Patient_Patient_ID",
+        "fromColumn": "Patient_ID",
+        "fromTable": "Fact_FollowUp",
+        "toColumn": "Patient_ID",
+        "toTable": "Dim_Patient"
+      },
+      {
+        "name": "Fact_Prescriptions_Patient_ID_Dim_Patient_Patient_ID",
+        "fromColumn": "Patient_ID",
+        "fromTable": "Fact_Prescriptions",
+        "toColumn": "Patient_ID",
+        "toTable": "Dim_Patient"
+      },
+      {
+        "name": "Fact_Admissions_Provider_Number_Dim_Hospital_Provider_Number",
+        "fromColumn": "Provider_Number",
+        "fromTable": "Fact_Admissions",
+        "toColumn": "Provider_Number",
+        "toTable": "Dim_Hospital"
+      },
+      {
+        "name": "Fact_Admissions_Admit_Date_Dim_Date_Date",
+        "fromColumn": "Admit_Date",
+        "fromTable": "Fact_Admissions",
+        "toColumn": "Date",
+        "toTable": "Dim_Date"
+      },
+      {
+        "name": "Fact_Admissions_Discharge_Date_Dim_Date_Date",
+        "fromColumn": "Discharge_Date",
+        "fromTable": "Fact_Admissions",
+        "isActive": false,
+        "toColumn": "Date",
+        "toTable": "Dim_Date"
+      },
+      {
+        "name": "Fact_FollowUp_Discharge_Date_Dim_Date_Date",
+        "fromColumn": "Discharge_Date",
+        "fromTable": "Fact_FollowUp",
+        "toColumn": "Date",
+        "toTable": "Dim_Date"
+      },
+      {
+        "name": "Fact_Prescriptions_Service_Date_Dim_Date_Date",
+        "fromColumn": "Service_Date",
+        "fromTable": "Fact_Prescriptions",
+        "toColumn": "Date",
+        "toTable": "Dim_Date"
+      },
+      {
+        "name": "Fact_Inventory_Medication_ID_Dim_Medication_Medication_ID",
+        "fromColumn": "Medication_ID",
+        "fromTable": "Fact_Inventory",
+        "toColumn": "Medication_ID",
+        "toTable": "Dim_Medication"
+      },
+      {
+        "name": "Fact_Sales_Monthly_Medication_ID_Dim_Medication_Medication_ID",
+        "fromColumn": "Medication_ID",
+        "fromTable": "Fact_Sales_Monthly",
+        "toColumn": "Medication_ID",
+        "toTable": "Dim_Medication"
+      },
+      {
+        "name": "Fact_Inventory_Supplier_Dim_Supplier_Supplier",
+        "fromColumn": "Supplier",
+        "fromTable": "Fact_Inventory",
+        "toColumn": "Supplier",
+        "toTable": "Dim_Supplier"
+      },
+      {
+        "name": "Fact_Sales_Monthly_Month_Dim_Month_Year_Month",
+        "fromColumn": "Month",
+        "fromTable": "Fact_Sales_Monthly",
+        "toColumn": "Year_Month",
+        "toTable": "Dim_Month"
+      },
+      {
+        "name": "Fact_DrugCost_Monthly_Month_Dim_Month_Year_Month",
+        "fromColumn": "Month",
+        "fromTable": "Fact_DrugCost_Monthly",
+        "toColumn": "Year_Month",
+        "toTable": "Dim_Month"
+      },
+      {
+        "name": "Dim_Date_Year_Month_Dim_Month_Year_Month",
+        "fromColumn": "Year_Month",
+        "fromTable": "Dim_Date",
+        "toColumn": "Year_Month",
+        "toTable": "Dim_Month"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Dim_Date",
+        "annotations": [
+          {
+            "name": "DateCoverage",
+            "value": "Extended to 2007-11-01..2026-12-31 (7,001 rows) so the 226 admissions with Admit_Date from 2007-11-27 are no longer orphaned. See scripts/build_derived_dims.py."
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "lineageTag": "e1e0b9e3-8688-4b3c-941d-ac13a3b6c6a2",
+            "sourceColumn": "Date"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "lineageTag": "b4ae8a62-4f44-4431-abdb-7fed8b6ca65c",
+            "sourceColumn": "Year"
+          },
+          {
+            "name": "Month",
+            "dataType": "int64",
+            "lineageTag": "46d9653a-1405-4330-b41e-2f647215065e",
+            "sourceColumn": "Month"
+          },
+          {
+            "name": "Month_Name",
+            "dataType": "string",
+            "lineageTag": "c8c392af-a3b9-4293-8064-b4309ea8bcdd",
+            "sourceColumn": "Month_Name"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "int64",
+            "lineageTag": "a679e791-6be8-4fcf-85f0-2a4ce37a3d3f",
+            "sourceColumn": "Quarter"
+          },
+          {
+            "name": "Year_Month",
+            "dataType": "string",
+            "lineageTag": "b2ce228e-26eb-49eb-952f-3829645c64c7",
+            "sourceColumn": "Year_Month"
+          }
+        ],
+        "lineageTag": "31b06d33-4e2b-4a04-ad0e-b27e05fbb4f0",
+        "partitions": [
+          {
+            "name": "Dim_Date",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Folder.Files(DataFolder),",
+                "    FilteredRows = Table.SelectRows(Source, each [Name] = \"Dim_Date.csv\"),",
+                "    CsvContent = FilteredRows{0}[Content],",
+                "    Csv = Csv.Document(CsvContent, [Delimiter=\",\", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{\"Date\", type datetime}, {\"Year\", Int64.Type}, {\"Month\", Int64.Type}, {\"Month_Name\", type text}, {\"Quarter\", Int64.Type}, {\"Year_Month\", type text}})",
+                "in",
+                "    ChangedType"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Patient",
+        "annotations": [
+          {
+            "name": "ChronicFlagCoding",
+            "value": "Chronic_* flags are 1 = yes, 2 = no (confirmed, no 0/missing), but the CSV stores them as TEXT '1'/'2'. M converts them to Whole Number (Int64) on import; if a column ever imports as text, the =1/=2 filters in the chronic readmission measures silently fail."
+          },
+          {
+            "name": "AgeBand",
+            "value": "Age_Group_2010 is already bands (Under 65, 65-74, 75-84, 85+) — no redundant calculated age-band column was added."
+          },
+          {
+            "name": "MissingPatients",
+            "value": "818 admissions / 482 patients are missing from Dim_Patient (patients in the claims files but absent from the 2010 Beneficiary Summary). They are silently excluded from BOTH sides of the chronic-condition readmission comparisons; their readmission rate is 12.22%, the highest group. See [Admissions Missing from Dim_Patient]."
+          }
+        ],
+        "columns": [
+          {
+            "name": "Patient_ID",
+            "dataType": "string",
+            "lineageTag": "c34e7381-fe2f-4dc9-ad25-97edec0a4264",
+            "sourceColumn": "Patient_ID"
+          },
+          {
+            "name": "Sex",
+            "dataType": "string",
+            "lineageTag": "34af8be7-f096-49cc-b01b-03cfd0b65ff0",
+            "sourceColumn": "Sex"
+          },
+          {
+            "name": "Race",
+            "dataType": "string",
+            "lineageTag": "31cab99a-193c-43cf-b96b-c255644ee240",
+            "sourceColumn": "Race"
+          },
+          {
+            "name": "Birth_Year",
+            "dataType": "int64",
+            "lineageTag": "bf986a0c-f72b-4ed0-94fd-0f8c61ae70c9",
+            "sourceColumn": "Birth_Year"
+          },
+          {
+            "name": "Death_Flag",
+            "dataType": "int64",
+            "lineageTag": "b63cba88-164d-41f6-b5f7-846c03fdcff3",
+            "sourceColumn": "Death_Flag"
+          },
+          {
+            "name": "State_Code",
+            "dataType": "string",
+            "lineageTag": "aa83ca30-9699-4a34-a7bc-c89dd5062632",
+            "sourceColumn": "State_Code"
+          },
+          {
+            "name": "County_Code",
+            "dataType": "string",
+            "lineageTag": "ba6c92d9-8833-447d-aa14-00f3ed796977",
+            "sourceColumn": "County_Code"
+          },
+          {
+            "name": "Chronic_ALZHDMTA",
+            "dataType": "int64",
+            "lineageTag": "9d8208bf-95a6-4fee-939e-dc330c66c310",
+            "sourceColumn": "Chronic_ALZHDMTA"
+          },
+          {
+            "name": "Chronic_CHF",
+            "dataType": "int64",
+            "lineageTag": "5b58d2e2-badc-44e2-96b6-b979bf43dc74",
+            "sourceColumn": "Chronic_CHF"
+          },
+          {
+            "name": "Chronic_CHRNKIDN",
+            "dataType": "int64",
+            "lineageTag": "40910f86-a89d-4554-adef-3a7983113c49",
+            "sourceColumn": "Chronic_CHRNKIDN"
+          },
+          {
+            "name": "Chronic_CNCR",
+            "dataType": "int64",
+            "lineageTag": "0e8e798d-7f6f-4943-baf2-6dac04b53e2e",
+            "sourceColumn": "Chronic_CNCR"
+          },
+          {
+            "name": "Chronic_COPD",
+            "dataType": "int64",
+            "lineageTag": "a733b7a4-4add-4159-bf73-15a70c273818",
+            "sourceColumn": "Chronic_COPD"
+          },
+          {
+            "name": "Chronic_DEPRESSN",
+            "dataType": "int64",
+            "lineageTag": "ce9d1b66-cf29-4fa1-aadb-a354246efa21",
+            "sourceColumn": "Chronic_DEPRESSN"
+          },
+          {
+            "name": "Chronic_DIABETES",
+            "dataType": "int64",
+            "lineageTag": "7eea16fe-257b-4428-b407-1d3fd7bc969a",
+            "sourceColumn": "Chronic_DIABETES"
+          },
+          {
+            "name": "Chronic_ISCHMCHT",
+            "dataType": "int64",
+            "lineageTag": "ec3ccbfe-46ee-4502-9e8a-ea2319f98f5d",
+            "sourceColumn": "Chronic_ISCHMCHT"
+          },
+          {
+            "name": "Chronic_OSTEOPRS",
+            "dataType": "int64",
+            "lineageTag": "378e1eef-f009-4a2c-9290-a0502cabb452",
+            "sourceColumn": "Chronic_OSTEOPRS"
+          },
+          {
+            "name": "Chronic_RA_OA",
+            "dataType": "int64",
+            "lineageTag": "76bcdb33-6bfb-4c5a-8d42-1a7157044134",
+            "sourceColumn": "Chronic_RA_OA"
+          },
+          {
+            "name": "Chronic_STRKETIA",
+            "dataType": "int64",
+            "lineageTag": "98951ed4-6ed8-42fb-ae5a-997cfe160c77",
+            "sourceColumn": "Chronic_STRKETIA"
+          },
+          {
+            "name": "Age_Group_2010",
+            "dataType": "string",
+            "lineageTag": "49d9ee6b-c4c2-4fc1-a1da-cc67f2f12839",
+            "sourceColumn": "Age_Group_2010"
+          }
+        ],
+        "lineageTag": "be5b02c9-aff0-4209-921c-f0d1c064dac8",
+        "partitions": [
+          {
+            "name": "Dim_Patient",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Folder.Files(DataFolder),",
+                "    FilteredRows = Table.SelectRows(Source, each [Name] = \"Dim_Patient.csv\"),",
+                "    CsvContent = FilteredRows{0}[Content],",
+                "    Csv = Csv.Document(CsvContent, [Delimiter=\",\", Columns=19, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{\"Patient_ID\", type text}, {\"Sex\", type text}, {\"Race\", type text}, {\"Birth_Year\", Int64.Type}, {\"Death_Flag\", Int64.Type}, {\"State_Code\", type text}, {\"County_Code\", type text}, {\"Chronic_ALZHDMTA\", Int64.Type}, {\"Chronic_CHF\", Int64.Type}, {\"Chronic_CHRNKIDN\", Int64.Type}, {\"Chronic_CNCR\", Int64.Type}, {\"Chronic_COPD\", Int64.Type}, {\"Chronic_DEPRESSN\", Int64.Type}, {\"Chronic_DIABETES\", Int64.Type}, {\"Chronic_ISCHMCHT\", Int64.Type}, {\"Chronic_OSTEOPRS\", Int64.Type}, {\"Chronic_RA_OA\", Int64.Type}, {\"Chronic_STRKETIA\", Int64.Type}, {\"Age_Group_2010\", type text}})",
+                "in",
+                "    ChangedType"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Hospital",
+        "annotations": [
+          {
+            "name": "PreAggregatesRemoved",
+            "value": "The CSV's pre-aggregated Admissions and Avg_Payment columns are DROPPED on load (Table.RemoveColumns in M). They were static values that would not respond to slicers. Use [Hospital Admissions] (COUNTROWS) and [Hospital Avg Payment] (AVERAGE) instead."
+          }
+        ],
+        "columns": [
+          {
+            "name": "Provider_Number",
+            "dataType": "string",
+            "lineageTag": "a6ecaea6-7c97-4185-ac25-16053ceea26e",
+            "sourceColumn": "Provider_Number"
+          }
+        ],
+        "lineageTag": "e23cb896-2b73-40e0-a351-75a1c0722523",
+        "partitions": [
+          {
+            "name": "Dim_Hospital",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Folder.Files(DataFolder),",
+                "    FilteredRows = Table.SelectRows(Source, each [Name] = \"Dim_Hospital.csv\"),",
+                "    CsvContent = FilteredRows{0}[Content],",
+                "    Csv = Csv.Document(CsvContent, [Delimiter=\",\", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    RemovedColumns = Table.RemoveColumns(PromotedHeaders, {\"Admissions\", \"Avg_Payment\"}),",
+                "    ChangedType = Table.TransformColumnTypes(RemovedColumns, {{\"Provider_Number\", type text}})",
+                "in",
+                "    ChangedType"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Fact_Admissions",
+        "annotations": [
+          {
+            "name": "ClaimIdNotUnique",
+            "value": "Claim_ID is NOT a unique key: 68 duplicate IDs (136 rows). Same patient + same Claim_ID with different provider, admit dates and payments (split/transfer claim segments). Never use Claim_ID as a join key. See [Duplicate Claim IDs]."
+          },
+          {
+            "name": "LengthOfStay",
+            "value": "LOS_Days is CLM_UTLZTN_DAY_CNT (utilization days), not calendar days: calendar-day mean 5.72 vs utilization mean 5.61; 3,596 rows (5.4%) differ. Max 136, p99 32, median 4."
+          },
+          {
+            "name": "Payments",
+            "value": "Claim_Payment: 2,160 exactly $0, 55 negative (min -$8,000), 679 at the $57,000 cap (top-coded, p99 = max)."
+          },
+          {
+            "name": "OverlappingStays",
+            "value": "1,875 admissions (2.8%) have a negative Days_To_Next_Admission (next admission starts before the current discharge — overlapping stays / transfers). They are counted as NOT readmitted. 290 have a 0-day gap and ARE counted as readmitted."
+          }
+        ],
+        "columns": [
+          {
+            "name": "Patient_ID",
+            "dataType": "string",
+            "lineageTag": "67275ed5-bb85-45df-a546-d56e7c90c2c6",
+            "sourceColumn": "Patient_ID"
+          },
+          {
+            "name": "Claim_ID",
+            "dataType": "int64",
+            "lineageTag": "630f99c3-adc1-4166-b1d6-cd2ef7e0973d",
+            "sourceColumn": "Claim_ID"
+          },
+          {
+            "name": "Provider_Number",
+            "dataType": "string",
+            "lineageTag": "998f08b4-e6db-4073-9623-ff764aeb881f",
+            "sourceColumn": "Provider_Number"
+          },
+          {
+            "name": "Admit_Date",
+            "dataType": "dateTime",
+            "lineageTag": "125477fb-1589-4ef0-8c79-267b6bbb7762",
+            "sourceColumn": "Admit_Date"
+          },
+          {
+            "name": "Discharge_Date",
+            "dataType": "dateTime",
+            "lineageTag": "2248ad3e-816d-4c53-b041-a67788bd8e3b",
+            "sourceColumn": "Discharge_Date"
+          },
+          {
+            "name": "Claim_Payment",
+            "dataType": "double",
+            "lineageTag": "32eb7e7a-a6a9-445f-80fd-a248cc36c4ad",
+            "sourceColumn": "Claim_Payment"
+          },
+          {
+            "name": "Primary_Diagnosis",
+            "dataType": "string",
+            "lineageTag": "545b0b44-03f0-40fb-9541-f9a36c9f601b",
+            "sourceColumn": "Primary_Diagnosis"
+          },
+          {
+            "name": "Admitting_Diagnosis",
+            "dataType": "string",
+            "lineageTag": "00628217-2e0c-4dd1-a9f8-fda7ee50f9d0",
+            "sourceColumn": "Admitting_Diagnosis"
+          },
+          {
+            "name": "DRG",
+            "dataType": "string",
+            "lineageTag": "0d5c200e-7457-4867-a672-1d28609bb336",
+            "sourceColumn": "DRG"
+          },
+          {
+            "name": "LOS_Days",
+            "dataType": "double",
+            "lineageTag": "765556e1-0c78-4da4-b3ef-0c9440697e85",
+            "sourceColumn": "LOS_Days"
+          },
+          {
+            "name": "Days_To_Next_Admission",
+            "dataType": "double",
+            "lineageTag": "a10d626a-af2f-4f73-bdba-ae843a3756d9",
+            "sourceColumn": "Days_To_Next_Admission"
+          },
+          {
+            "name": "Readmitted_30d",
+            "dataType": "int64",
+            "lineageTag": "b9dca215-b6c1-4ec8-a0b0-c646d63f12d9",
+            "sourceColumn": "Readmitted_30d"
+          },
+          {
+            "name": "CostBand",
+            "dataType": "string",
+            "description": "Claim-payment band. 2,160 claims are exactly $0 and 55 are negative (min -$8,000); 679 sit at the $57,000 top-code cap.",
+            "expression": [
+              "SWITCH (",
+              "    TRUE (),",
+              "    Fact_Admissions[Claim_Payment] <= 0, \"Zero / Negative\",",
+              "    Fact_Admissions[Claim_Payment] < 5000, \"Under $5k\",",
+              "    Fact_Admissions[Claim_Payment] < 10000, \"$5k–$10k\",",
+              "    Fact_Admissions[Claim_Payment] < 20000, \"$10k–$20k\",",
+              "    \"$20k+\"",
+              ")"
+            ],
+            "lineageTag": "9fb85de6-edfb-40cb-bae1-269c12b9656d",
+            "type": "calculated"
+          }
+        ],
+        "lineageTag": "ba092dcc-4a1b-454b-a66a-fa0754818a2a",
+        "partitions": [
+          {
+            "name": "Fact_Admissions",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Folder.Files(DataFolder),",
+                "    FilteredRows = Table.SelectRows(Source, each [Name] = \"Fact_Admissions.csv\"),",
+                "    CsvContent = FilteredRows{0}[Content],",
+                "    Csv = Csv.Document(CsvContent, [Delimiter=\",\", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    ReplacedEmpty = Table.ReplaceValue(PromotedHeaders, \"\", null, Replacer.ReplaceValue, {\"Days_To_Next_Admission\", \"Primary_Diagnosis\", \"Admitting_Diagnosis\"}),",
+                "    ChangedType = Table.TransformColumnTypes(ReplacedEmpty, {{\"Patient_ID\", type text}, {\"Claim_ID\", Int64.Type}, {\"Provider_Number\", type text}, {\"Admit_Date\", type datetime}, {\"Discharge_Date\", type datetime}, {\"Claim_Payment\", type number}, {\"Primary_Diagnosis\", type text}, {\"Admitting_Diagnosis\", type text}, {\"DRG\", type text}, {\"LOS_Days\", type number}, {\"Days_To_Next_Admission\", type number}, {\"Readmitted_30d\", Int64.Type}})",
+                "in",
+                "    ChangedType"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Fact_FollowUp",
+        "annotations": [
+          {
+            "name": "GrainFlaw",
+            "value": "Fact_FollowUp has NO Claim_ID. The only join key to Fact_Admissions is (Patient_ID, Discharge_Date), duplicated 264x in admissions and 236x in follow-ups. The corrected follow-up measures deduplicate keys (INTERSECT over DISTINCT key tables) and disclose this. 39.4% of follow-ups with a subsequent admission occurred on/after that admission. The prep 'within 90 days' window was unenforced (max gap 970d, mean 87.6, median 46)."
+          }
+        ],
+        "columns": [
+          {
+            "name": "Patient_ID",
+            "dataType": "string",
+            "lineageTag": "fb8addf5-1bf0-4f4b-a221-25ac9de6039b",
+            "sourceColumn": "Patient_ID"
+          },
+          {
+            "name": "Discharge_Date",
+            "dataType": "dateTime",
+            "lineageTag": "eb85e706-265d-427d-94a6-fc9d67ec95c8",
+            "sourceColumn": "Discharge_Date"
+          },
+          {
+            "name": "FollowUp_Date",
+            "dataType": "dateTime",
+            "lineageTag": "de8c6cfe-d020-4ba1-8ef6-10013ab736e2",
+            "sourceColumn": "FollowUp_Date"
+          },
+          {
+            "name": "Days_To_FollowUp",
+            "dataType": "int64",
+            "lineageTag": "b41a4937-aef5-4dc5-8cc7-032be29c4c3b",
+            "sourceColumn": "Days_To_FollowUp"
+          },
+          {
+            "name": "FollowUp_Within_30d",
+            "dataType": "int64",
+            "lineageTag": "3885a23e-462b-4d39-9ab1-5a21afe5c542",
+            "sourceColumn": "FollowUp_Within_30d"
+          }
+        ],
+        "lineageTag": "a30531ce-76c9-46ab-8847-512b774671cf",
+        "partitions": [
+          {
+            "name": "Fact_FollowUp",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Folder.Files(DataFolder),",
+                "    FilteredRows = Table.SelectRows(Source, each [Name] = \"Fact_FollowUp.csv\"),",
+                "    CsvContent = FilteredRows{0}[Content],",
+                "    Csv = Csv.Document(CsvContent, [Delimiter=\",\", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{\"Patient_ID\", type text}, {\"Discharge_Date\", type datetime}, {\"FollowUp_Date\", type datetime}, {\"Days_To_FollowUp\", Int64.Type}, {\"FollowUp_Within_30d\", Int64.Type}})",
+                "in",
+                "    ChangedType"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Fact_Prescriptions",
+        "annotations": [
+          {
+            "name": "Sample",
+            "value": "3.6% PDE sample: 200,000 of 5,552,421 Prescription Drug Event rows. Total Drug Cost $12,220,640 is a SAMPLE total; implied population total ~$339M. Every drug-cost measure is labelled '(Sample)'."
+          }
+        ],
+        "columns": [
+          {
+            "name": "Patient_ID",
+            "dataType": "string",
+            "lineageTag": "b4867d9f-a53e-41b8-af07-49f43b2c9368",
+            "sourceColumn": "Patient_ID"
+          },
+          {
+            "name": "Service_Date",
+            "dataType": "dateTime",
+            "lineageTag": "e4d34195-908c-47a9-8109-507cb9661529",
+            "sourceColumn": "Service_Date"
+          },
+          {
+            "name": "Product_Service_ID",
+            "dataType": "string",
+            "lineageTag": "5f52ca19-75f0-4220-98bc-40cea6eff522",
+            "sourceColumn": "Product_Service_ID"
+          },
+          {
+            "name": "Qty_Dispensed",
+            "dataType": "double",
+            "lineageTag": "1360633f-a0ea-44de-9119-97d5e1cb3f41",
+            "sourceColumn": "Qty_Dispensed"
+          },
+          {
+            "name": "Days_Supply",
+            "dataType": "int64",
+            "lineageTag": "b1eda00d-1816-4af7-8e75-9c69abffb5c1",
+            "sourceColumn": "Days_Supply"
+          },
+          {
+            "name": "Patient_Pay",
+            "dataType": "double",
+            "lineageTag": "2bd83d83-fdee-4d40-8755-6302663f3fac",
+            "sourceColumn": "Patient_Pay"
+          },
+          {
+            "name": "Total_Drug_Cost",
+            "dataType": "double",
+            "lineageTag": "d7490118-155c-4995-b3d7-327782339227",
+            "sourceColumn": "Total_Drug_Cost"
+          }
+        ],
+        "lineageTag": "55d4e1eb-6ada-4fe0-91aa-7b4f16360658",
+        "partitions": [
+          {
+            "name": "Fact_Prescriptions",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Folder.Files(DataFolder),",
+                "    FilteredRows = Table.SelectRows(Source, each [Name] = \"Fact_Prescriptions.csv\"),",
+                "    CsvContent = FilteredRows{0}[Content],",
+                "    Csv = Csv.Document(CsvContent, [Delimiter=\",\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{\"Patient_ID\", type text}, {\"Service_Date\", type datetime}, {\"Product_Service_ID\", type text}, {\"Qty_Dispensed\", type number}, {\"Days_Supply\", Int64.Type}, {\"Patient_Pay\", type number}, {\"Total_Drug_Cost\", type number}})",
+                "in",
+                "    ChangedType"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Fact_DrugCost_Monthly",
+        "annotations": [
+          {
+            "name": "RedundantTable",
+            "value": "REDUNDANT table, kept only as a monthly grain: its totals match Fact_Prescriptions aggregates to $0.00 (Fills 200,000; Total_Cost $12,220,640; Patient_Pay $2,051,590). Related to Dim_Month so month slicers can filter it (it was orphaned in v2). Prefer aggregating Fact_Prescriptions in DAX for new visuals."
+          },
+          {
+            "name": "Sample",
+            "value": "3.6% PDE sample (same sampling as Fact_Prescriptions)."
+          }
+        ],
+        "columns": [
+          {
+            "name": "Month",
+            "dataType": "string",
+            "lineageTag": "d627836a-d867-4150-b9a3-e0df74bc2f44",
+            "sourceColumn": "Month"
+          },
+          {
+            "name": "Fills",
+            "dataType": "int64",
+            "lineageTag": "c44cd296-eba7-4288-8f27-a572c97f1af4",
+            "sourceColumn": "Fills"
+          },
+          {
+            "name": "Total_Cost",
+            "dataType": "double",
+            "lineageTag": "45114d9b-7815-492c-9dbc-a16bb2a2bf8c",
+            "sourceColumn": "Total_Cost"
+          },
+          {
+            "name": "Patient_Pay",
+            "dataType": "double",
+            "lineageTag": "728040a2-7258-448f-b585-a2ef53c3df01",
+            "sourceColumn": "Patient_Pay"
+          }
+        ],
+        "lineageTag": "39cb8691-3224-42ae-9e1b-39b4e838e411",
+        "partitions": [
+          {
+            "name": "Fact_DrugCost_Monthly",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Folder.Files(DataFolder),",
+                "    FilteredRows = Table.SelectRows(Source, each [Name] = \"Fact_DrugCost_Monthly.csv\"),",
+                "    CsvContent = FilteredRows{0}[Content],",
+                "    Csv = Csv.Document(CsvContent, [Delimiter=\",\", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{\"Month\", type text}, {\"Fills\", Int64.Type}, {\"Total_Cost\", type number}, {\"Patient_Pay\", type number}})",
+                "in",
+                "    ChangedType"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Medication",
+        "columns": [
+          {
+            "name": "Medication_ID",
+            "dataType": "string",
+            "lineageTag": "2d5d7e5f-72b1-4a47-8973-649d383f8b6b",
+            "sourceColumn": "Medication_ID"
+          },
+          {
+            "name": "Medication",
+            "dataType": "string",
+            "lineageTag": "5e314cb4-9ac6-41d9-b9f2-15eccbc53ee1",
+            "sourceColumn": "Medication"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "lineageTag": "e082e033-768c-47a9-9d50-0a7fbdc92834",
+            "sourceColumn": "Category"
+          },
+          {
+            "name": "Form",
+            "dataType": "string",
+            "lineageTag": "9ebe51f6-5ffb-414f-a28c-422fef36e239",
+            "sourceColumn": "Form"
+          },
+          {
+            "name": "Strength",
+            "dataType": "string",
+            "lineageTag": "131a1d10-9226-458b-9a42-3346883ab735",
+            "sourceColumn": "Strength"
+          },
+          {
+            "name": "Pack_Size",
+            "dataType": "string",
+            "lineageTag": "8eb917e1-d3fc-4c5a-8f95-0ceb22d5b896",
+            "sourceColumn": "Pack_Size"
+          }
+        ],
+        "lineageTag": "b0dc3d56-bcb6-4812-a628-b7a4f84a55bf",
+        "partitions": [
+          {
+            "name": "Dim_Medication",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Folder.Files(DataFolder),",
+                "    FilteredRows = Table.SelectRows(Source, each [Name] = \"Dim_Medication.csv\"),",
+                "    CsvContent = FilteredRows{0}[Content],",
+                "    Csv = Csv.Document(CsvContent, [Delimiter=\",\", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{\"Medication_ID\", type text}, {\"Medication\", type text}, {\"Category\", type text}, {\"Form\", type text}, {\"Strength\", type text}, {\"Pack_Size\", type text}})",
+                "in",
+                "    ChangedType"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Supplier",
+        "columns": [
+          {
+            "name": "Supplier",
+            "dataType": "string",
+            "lineageTag": "5328a58a-0cac-45bc-8d12-0a0cf3c24fa8",
+            "sourceColumn": "Supplier"
+          }
+        ],
+        "lineageTag": "ca8e77cf-b516-4530-b3c0-a7b39c2cd27d",
+        "partitions": [
+          {
+            "name": "Dim_Supplier",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Folder.Files(DataFolder),",
+                "    FilteredRows = Table.SelectRows(Source, each [Name] = \"Dim_Supplier.csv\"),",
+                "    CsvContent = FilteredRows{0}[Content],",
+                "    Csv = Csv.Document(CsvContent, [Delimiter=\",\", Columns=1, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{\"Supplier\", type text}})",
+                "in",
+                "    ChangedType"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Fact_Inventory",
+        "annotations": [
+          {
+            "name": "SnapshotAnchor",
+            "value": "Snapshot_Date is 2026-11-04 for all 106 SKUs and anchors EVERY expiry/stock calculation (DaysToExpiry, StockStatus). TODAY() is never used — it drifted between 2026-11-04 and 2026-11-09 (Low Stock 24->23, Expiring Soon 8->9). Snapshot_Date is NOT related to Dim_Date: a single snapshot date has no useful date relationship."
+          },
+          {
+            "name": "ReorderRules",
+            "value": "Two reorder logics exist and are NOT the same: Reorder_Level is the generator threshold (Avg_Daily_Sales x 14); ReorderQty uses a 30-day cover rule (Avg_Daily_Sales x 30 - Current_Stock). [SKUs Below Reorder Level] (29) uses the threshold; [Reorder Value] and [Reorder Qty (What-If)] use the cover rule."
+          }
+        ],
+        "columns": [
+          {
+            "name": "SKU_ID",
+            "dataType": "string",
+            "lineageTag": "eaff390c-ce8b-494e-80d8-e9847a29af29",
+            "sourceColumn": "SKU_ID"
+          },
+          {
+            "name": "Medication_ID",
+            "dataType": "string",
+            "lineageTag": "b90cf04e-c6cf-450c-b530-f7c458deb4d3",
+            "sourceColumn": "Medication_ID"
+          },
+          {
+            "name": "Medication",
+            "dataType": "string",
+            "lineageTag": "5139fb34-65cf-435d-93d2-b1441f50b656",
+            "sourceColumn": "Medication"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "lineageTag": "9c1269d7-3cfd-4018-933e-53bc9b7b7e8f",
+            "sourceColumn": "Category"
+          },
+          {
+            "name": "Form",
+            "dataType": "string",
+            "lineageTag": "ca0f3ffb-0bee-4054-a002-bdce9f784dbe",
+            "sourceColumn": "Form"
+          },
+          {
+            "name": "Strength",
+            "dataType": "string",
+            "lineageTag": "59d6e4fa-55eb-4253-9672-3d9e8ff785ed",
+            "sourceColumn": "Strength"
+          },
+          {
+            "name": "Pack_Size",
+            "dataType": "string",
+            "lineageTag": "c46c3f4e-b905-4acd-af5c-4194a2f5890d",
+            "sourceColumn": "Pack_Size"
+          },
+          {
+            "name": "Supplier",
+            "dataType": "string",
+            "lineageTag": "dea6f1f3-cfa1-4a77-9c63-575818e86a6b",
+            "sourceColumn": "Supplier"
+          },
+          {
+            "name": "Unit_Cost",
+            "dataType": "double",
+            "lineageTag": "c46ba8f1-0e62-4161-96cd-add4f421057e",
+            "sourceColumn": "Unit_Cost"
+          },
+          {
+            "name": "Unit_Price",
+            "dataType": "double",
+            "lineageTag": "941fa91c-4f16-4b19-b1b5-73cb95d3ff60",
+            "sourceColumn": "Unit_Price"
+          },
+          {
+            "name": "Current_Stock",
+            "dataType": "int64",
+            "lineageTag": "074af20a-e8b4-44fc-b9ac-c1a204266951",
+            "sourceColumn": "Current_Stock"
+          },
+          {
+            "name": "Reorder_Level",
+            "dataType": "int64",
+            "lineageTag": "84d3205b-b288-4fd0-9212-5416798c30fc",
+            "sourceColumn": "Reorder_Level"
+          },
+          {
+            "name": "Avg_Daily_Sales",
+            "dataType": "double",
+            "lineageTag": "b1ebe6d2-9085-4432-ac18-394f3cd7c692",
+            "sourceColumn": "Avg_Daily_Sales"
+          },
+          {
+            "name": "Expiry_Date",
+            "dataType": "dateTime",
+            "lineageTag": "16b3496a-6ff7-473d-88e2-b518f59a27c2",
+            "sourceColumn": "Expiry_Date"
+          },
+          {
+            "name": "Snapshot_Date",
+            "dataType": "dateTime",
+            "lineageTag": "24f7d279-b636-49f4-8bfa-2e425928d0e2",
+            "sourceColumn": "Snapshot_Date"
+          },
+          {
+            "name": "DaysOfStock",
+            "dataType": "double",
+            "description": "Days of stock on hand. 9999 fallback when Avg_Daily_Sales is 0 (no zero Avg_Daily_Sales in the data).",
+            "expression": "DIVIDE ( Fact_Inventory[Current_Stock], Fact_Inventory[Avg_Daily_Sales], 9999 )",
+            "lineageTag": "dfa5f1c3-5ef9-49d4-9486-8448b736d4fc",
+            "type": "calculated"
+          },
+          {
+            "name": "DaysToExpiry",
+            "dataType": "int64",
+            "description": "Days from the SNAPSHOT date (2026-11-04) to expiry — NOT TODAY(), which drifts on every refresh.",
+            "expression": "DATEDIFF ( Fact_Inventory[Snapshot_Date], Fact_Inventory[Expiry_Date], DAY )",
+            "lineageTag": "ab39d2dd-758f-47bc-8c58-a00873f4e890",
+            "type": "calculated"
+          },
+          {
+            "name": "StockValue",
+            "dataType": "double",
+            "description": "Stock value at cost. Total $1,813,120.25 as of snapshot 2026-11-04.",
+            "expression": "Fact_Inventory[Current_Stock] * Fact_Inventory[Unit_Cost]",
+            "lineageTag": "e5ce8ffe-ad7c-45af-8972-85793a1df327",
+            "type": "calculated"
+          },
+          {
+            "name": "StockStatus",
+            "dataType": "string",
+            "description": "Single status for the stock-health donut (priority order matters: stockout first). As of snapshot 2026-11-04: Healthy 62, Low Stock 24, Expiring Soon 8, Slow Moving 9, Stockout 3 (106 SKUs).",
+            "expression": [
+              "SWITCH (",
+              "    TRUE (),",
+              "    Fact_Inventory[Current_Stock] = 0, \"Stockout\",",
+              "    Fact_Inventory[DaysToExpiry] <= 90, \"Expiring Soon\",",
+              "    Fact_Inventory[DaysOfStock] < 14, \"Low Stock\",",
+              "    Fact_Inventory[DaysOfStock] > 90, \"Slow Moving\",",
+              "    \"Healthy\"",
+              ")"
+            ],
+            "lineageTag": "47f43300-a52a-46b8-bb0c-25af7ef08549",
+            "type": "calculated"
+          },
+          {
+            "name": "ReorderQty",
+            "dataType": "double",
+            "description": "Quantity to order for 30 days of cover (operational rule). Reorder_Level (= Avg_Daily_Sales x 14) is a separate generator threshold — see the Fact_Inventory ReorderRules annotation.",
+            "expression": "MAX ( 0, Fact_Inventory[Avg_Daily_Sales] * 30 - Fact_Inventory[Current_Stock] )",
+            "lineageTag": "349274b9-486a-4c83-901c-c0ec6e5a5fb9",
+            "type": "calculated"
+          },
+          {
+            "name": "CategoryGroup",
+            "dataType": "string",
+            "description": "Treemap grouping: top 4 inventory categories kept, smaller categories folded into Other so labels fit.",
+            "expression": "SWITCH ( TRUE (), Fact_Inventory[Category] IN { \"Antidiabetic\", \"Cardiovascular\", \"Analgesic\", \"Antibiotic\" }, Fact_Inventory[Category], \"Other\" )",
+            "lineageTag": "f0f87cc0-ec35-45a9-93ab-f14bd0981128",
+            "type": "calculated"
+          }
+        ],
+        "lineageTag": "05482dab-d21b-4ce4-a5e1-e28a223559cf",
+        "partitions": [
+          {
+            "name": "Fact_Inventory",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Folder.Files(DataFolder),",
+                "    FilteredRows = Table.SelectRows(Source, each [Name] = \"Fact_Inventory.csv\"),",
+                "    CsvContent = FilteredRows{0}[Content],",
+                "    Csv = Csv.Document(CsvContent, [Delimiter=\",\", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{\"SKU_ID\", type text}, {\"Medication_ID\", type text}, {\"Medication\", type text}, {\"Category\", type text}, {\"Form\", type text}, {\"Strength\", type text}, {\"Pack_Size\", type text}, {\"Supplier\", type text}, {\"Unit_Cost\", type number}, {\"Unit_Price\", type number}, {\"Current_Stock\", Int64.Type}, {\"Reorder_Level\", Int64.Type}, {\"Avg_Daily_Sales\", type number}, {\"Expiry_Date\", type datetime}, {\"Snapshot_Date\", type datetime}})",
+                "in",
+                "    ChangedType"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Fact_Sales_Monthly",
+        "annotations": [
+          {
+            "name": "Coverage",
+            "value": "12 months, Nov 2025 - Oct 2026, one row per medication x month (1,272 rows). Month is 'YYYY-MM' text, matching Dim_Month[Year_Month]."
+          }
+        ],
+        "columns": [
+          {
+            "name": "Medication_ID",
+            "dataType": "string",
+            "lineageTag": "56c30549-8f95-4019-a247-a50ed95ddb8b",
+            "sourceColumn": "Medication_ID"
+          },
+          {
+            "name": "Medication",
+            "dataType": "string",
+            "lineageTag": "0f6633fa-7851-402e-9acd-36c5e7d86d37",
+            "sourceColumn": "Medication"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "lineageTag": "769c0ab2-96a8-48af-9d99-cdcd234160c1",
+            "sourceColumn": "Month"
+          },
+          {
+            "name": "Qty_Sold",
+            "dataType": "int64",
+            "lineageTag": "0341e710-475e-46ab-8a85-4341065abdbe",
+            "sourceColumn": "Qty_Sold"
+          },
+          {
+            "name": "Revenue",
+            "dataType": "double",
+            "lineageTag": "832b236f-296b-45af-a64a-501c396e5372",
+            "sourceColumn": "Revenue"
+          },
+          {
+            "name": "Cost",
+            "dataType": "double",
+            "lineageTag": "70f9a80d-4c87-4e89-8331-a28ab34fa95f",
+            "sourceColumn": "Cost"
+          }
+        ],
+        "lineageTag": "ab207f84-05f5-4d21-9442-c90e7a339662",
+        "partitions": [
+          {
+            "name": "Fact_Sales_Monthly",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Folder.Files(DataFolder),",
+                "    FilteredRows = Table.SelectRows(Source, each [Name] = \"Fact_Sales_Monthly.csv\"),",
+                "    CsvContent = FilteredRows{0}[Content],",
+                "    Csv = Csv.Document(CsvContent, [Delimiter=\",\", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{\"Medication_ID\", type text}, {\"Medication\", type text}, {\"Month\", type text}, {\"Qty_Sold\", Int64.Type}, {\"Revenue\", type number}, {\"Cost\", type number}})",
+                "in",
+                "    ChangedType"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Month",
+        "annotations": [
+          {
+            "name": "Purpose",
+            "value": "NEW in v3. One row per Year_Month in the extended Dim_Date (230 rows, 2007-11..2026-12). The 'one' side for the monthly pharmacy tables — REPLACES the invalid v2 relationship Dim_Date[Year_Month] -> Fact_Sales_Monthly[Month], whose 'one' side was not unique. Dim_Date[Year_Month] -> Dim_Month[Year_Month] (many-to-one) lets date slicers flow to the monthly tables."
+          }
+        ],
+        "columns": [
+          {
+            "name": "Year_Month",
+            "dataType": "string",
+            "lineageTag": "2c6af783-2bb9-4f90-b147-85f08bada40d",
+            "sourceColumn": "Year_Month"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "lineageTag": "edbe34d2-6ff8-4dc3-b4c2-705d3f223aa7",
+            "sourceColumn": "Year"
+          },
+          {
+            "name": "Month",
+            "dataType": "int64",
+            "lineageTag": "1be6c30f-b094-4034-9f6e-7b1926084441",
+            "sourceColumn": "Month"
+          },
+          {
+            "name": "Month_Name",
+            "dataType": "string",
+            "lineageTag": "7c8b8d33-3d6e-4dba-83ec-0ed7123d21c9",
+            "sourceColumn": "Month_Name"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "int64",
+            "lineageTag": "d6666642-ebd7-4f0d-a714-7fe236f9fb5c",
+            "sourceColumn": "Quarter"
+          }
+        ],
+        "lineageTag": "1cd0fdd8-a4bc-43b3-8b4d-c32c0888dce3",
+        "partitions": [
+          {
+            "name": "Dim_Month",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Folder.Files(DataFolder),",
+                "    FilteredRows = Table.SelectRows(Source, each [Name] = \"Dim_Month.csv\"),",
+                "    CsvContent = FilteredRows{0}[Content],",
+                "    Csv = Csv.Document(CsvContent, [Delimiter=\",\", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{\"Year_Month\", type text}, {\"Year\", Int64.Type}, {\"Month\", Int64.Type}, {\"Month_Name\", type text}, {\"Quarter\", Int64.Type}})",
+                "in",
+                "    ChangedType"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Measures",
+        "annotations": [
+          {
+            "name": "MeasuresOnly",
+            "value": "Measures-only table: every measure in this model lives here. No columns, no partitions."
+          }
+        ],
+        "lineageTag": "8c82fc5d-46ba-47c1-ae23-238dc507cccf",
+        "measures": [
+          {
+            "name": "Total Patients",
+            "description": "AUDIT-VERIFIED: 37,780 distinct patients with at least one admission. Denominator note: Dim_Patient has 112,754 members; only admitted patients count here. Synthetic CMS DE-SynPUF data, claims 2008-2010. 2010 data thins out sharply - do not present 2010 trends as real trends.",
+            "expression": "DISTINCTCOUNT ( Fact_Admissions[Patient_ID] )",
+            "formatString": "#,##0",
+            "lineageTag": "cb175720-025d-410c-8c63-e429ae2cfb29"
+          },
+          {
+            "name": "Total Admissions",
+            "description": "AUDIT-VERIFIED: 66,773 inpatient claim rows (2008: 27,701; 2009: 25,264; 2010: 13,582; 2007: 226). Grain is one row per claim segment, NOT one row per Claim_ID (68 duplicate Claim_IDs). Synthetic CMS DE-SynPUF data, claims 2008-2010.",
+            "expression": "COUNTROWS ( Fact_Admissions )",
+            "formatString": "#,##0",
+            "lineageTag": "d96a8f0d-e7b8-471c-8887-c20fc0be0154"
+          },
+          {
+            "name": "Avg Length of Stay (Days)",
+            "description": "AUDIT-VERIFIED: 5.61 days. LOS_Days is UTILIZATION days (CLM_UTLZTN_DAY_CNT), NOT calendar days; calendar-day mean is 5.72 and 3,596 rows (5.4%) differ. Max 136, p99 32, median 4. 2010 data thins out sharply - do not present 2010 trends as real trends.",
+            "expression": "AVERAGE ( Fact_Admissions[LOS_Days] )",
+            "formatString": "0.00",
+            "lineageTag": "8e64afbe-dc26-4e28-a693-757c1ee8d9fe"
+          },
+          {
+            "name": "Median Length of Stay (Days)",
+            "description": "AUDIT-VERIFIED: median 4 days (mean 5.61 utilization days; max 136, p99 32). Use the median when the long tail matters.",
+            "expression": "MEDIAN ( Fact_Admissions[LOS_Days] )",
+            "formatString": "0.00",
+            "lineageTag": "c8f8d93c-ec69-4143-87dd-28514cf810f8"
+          },
+          {
+            "name": "Readmission Rate 7d (Adjusted)",
+            "description": "AUDIT-CORRECTED headline: 3.20% (2,133 / 66,686). Censoring-adjusted: denominator is discharges with Discharge_Date <= MAX(Discharge_Date) - 7 days, so every counted discharge had a full 7-day observation window (naive 3.19%). Numerator: next admission 0-7 days after discharge. Exclusions: 1,875 negative next-admission gaps (overlapping stays / transfers) counted as NOT readmitted; 290 zero-day gaps counted as readmitted; last admission per patient (37,780 rows, blank gap) counted as not readmitted. 2010 data thins out sharply - do not present 2010 trends as real trends.",
+            "expression": [
+              "VAR _MaxDischarge =",
+              "    MAX ( Fact_Admissions[Discharge_Date] )",
+              "VAR _Eligible =",
+              "    FILTER (",
+              "        Fact_Admissions,",
+              "        Fact_Admissions[Discharge_Date] <= _MaxDischarge - 7",
+              "    )",
+              "VAR _Readmitted =",
+              "    FILTER (",
+              "        _Eligible,",
+              "        NOT ( ISBLANK ( Fact_Admissions[Days_To_Next_Admission] ) )",
+              "            && Fact_Admissions[Days_To_Next_Admission] >= 0",
+              "            && Fact_Admissions[Days_To_Next_Admission] <= 7",
+              "    )",
+              "RETURN",
+              "    DIVIDE ( COUNTROWS ( _Readmitted ), COUNTROWS ( _Eligible ), 0 )"
+            ],
+            "formatString": "0.0%",
+            "lineageTag": "d7d1e1cc-80f2-4984-aea0-9a306535b675"
+          },
+          {
+            "name": "Readmission Rate 14d (Adjusted)",
+            "description": "AUDIT-CORRECTED headline: 5.62% (3,746 / 66,625). Censoring-adjusted: denominator is discharges with Discharge_Date <= MAX(Discharge_Date) - 14 days (naive 5.61%). Same exclusions as the 7-day measure: 1,875 negative gaps counted as not readmitted, 290 zero-day gaps counted as readmitted, blank-gap last admissions counted as not readmitted. 2010 data thins out sharply - do not present 2010 trends as real trends.",
+            "expression": [
+              "VAR _MaxDischarge =",
+              "    MAX ( Fact_Admissions[Discharge_Date] )",
+              "VAR _Eligible =",
+              "    FILTER (",
+              "        Fact_Admissions,",
+              "        Fact_Admissions[Discharge_Date] <= _MaxDischarge - 14",
+              "    )",
+              "VAR _Readmitted =",
+              "    FILTER (",
+              "        _Eligible,",
+              "        NOT ( ISBLANK ( Fact_Admissions[Days_To_Next_Admission] ) )",
+              "            && Fact_Admissions[Days_To_Next_Admission] >= 0",
+              "            && Fact_Admissions[Days_To_Next_Admission] <= 14",
+              "    )",
+              "RETURN",
+              "    DIVIDE ( COUNTROWS ( _Readmitted ), COUNTROWS ( _Eligible ), 0 )"
+            ],
+            "formatString": "0.0%",
+            "lineageTag": "912a87a0-aeb7-4341-9ed0-f097fa0070ef"
+          },
+          {
+            "name": "Readmission Rate 30d (Adjusted)",
+            "description": "AUDIT-CORRECTED headline: 10.10% (6,713 / 66,460). Censoring-adjusted: denominator is discharges with Discharge_Date <= MAX(Discharge_Date) - 30 days (on full data MAX = 2010-12-31, cut-off 2010-12-01; 313 Dec-2010 discharges excluded). Naive rate is 10.05% (6,713 / 66,773). Same exclusions as the 7-day measure: 1,875 negative gaps counted as not readmitted, 290 zero-day gaps counted as readmitted, blank-gap last admissions counted as not readmitted. 2010 data thins out sharply - do not present 2010 trends as real trends.",
+            "expression": [
+              "VAR _MaxDischarge =",
+              "    MAX ( Fact_Admissions[Discharge_Date] )",
+              "VAR _Eligible =",
+              "    FILTER (",
+              "        Fact_Admissions,",
+              "        Fact_Admissions[Discharge_Date] <= _MaxDischarge - 30",
+              "    )",
+              "VAR _Readmitted =",
+              "    FILTER (",
+              "        _Eligible,",
+              "        NOT ( ISBLANK ( Fact_Admissions[Days_To_Next_Admission] ) )",
+              "            && Fact_Admissions[Days_To_Next_Admission] >= 0",
+              "            && Fact_Admissions[Days_To_Next_Admission] <= 30",
+              "    )",
+              "RETURN",
+              "    DIVIDE ( COUNTROWS ( _Readmitted ), COUNTROWS ( _Eligible ), 0 )"
+            ],
+            "formatString": "0.0%",
+            "lineageTag": "514b3fe8-7f07-4053-a932-c74c290aaef0"
+          },
+          {
+            "name": "Readmission Rate 30d (Naive)",
+            "description": "AUDIT-VERIFIED comparison only - NOT the headline: 10.05% (6,713 / 66,773). Counts discharges in the last 30 days of data that had no full observation window. Use [Readmission Rate 30d (Adjusted)] (10.10%) instead.",
+            "expression": "DIVIDE ( SUM ( Fact_Admissions[Readmitted_30d] ), [Total Admissions], 0 )",
+            "formatString": "0.0%",
+            "lineageTag": "cadc5d48-3357-4484-9c70-b3c755a439b8"
+          },
+          {
+            "name": "Eligible Discharges (30d)",
+            "description": "AUDIT-VERIFIED: 66,460 on full data. DYNAMIC cut-off: Discharge_Date <= MAX(Discharge_Date) - 30, so every counted discharge had a full 30-day window inside the data (MAX = 2010-12-31, cut-off 2010-12-01; 313 Dec-2010 discharges excluded). Denominator for the corrected follow-up and adjusted 30-day readmission rates.",
+            "expression": [
+              "VAR _MaxDischarge =",
+              "    MAX ( Fact_Admissions[Discharge_Date] )",
+              "RETURN",
+              "    COUNTROWS (",
+              "        FILTER (",
+              "            Fact_Admissions,",
+              "            Fact_Admissions[Discharge_Date] <= _MaxDischarge - 30",
+              "        )",
+              "    )"
+            ],
+            "formatString": "#,##0",
+            "lineageTag": "db5b08d7-c107-4191-a959-695a7098e7d8"
+          },
+          {
+            "name": "Follow-Up Rate 30d (Corrected)",
+            "description": "AUDIT-CORRECTED headline: 30.9% (20,569 / 66,460 eligible discharges). Denominator is ELIGIBLE DISCHARGES (Discharge_Date <= 2010-12-01 on full data), NOT rows in Fact_FollowUp. Numerator: distinct (Patient_ID, Discharge_Date) keys with a follow-up row flagged FollowUp_Within_30d = 1, deduplicated with INTERSECT over DISTINCT key tables. LIMITATION: the join key is duplicated (264 keys in Fact_Admissions, 236 in Fact_FollowUp), so a discharge can be credited by another discharge's follow-up sharing the same key. 39.4% of follow-ups with a subsequent admission occurred on/after that admission - see the Strict variant (28.1%). The old 37.9% used the wrong denominator (only discharges that ever had a later visit) - kept only as [Follow-Up Rate 30d (Naive)]. 2010 follow-up coverage collapses (18.1% in 2010 vs 36.3% in 2008) - a data-coverage artefact, NOT a care pattern; do not present 2010 trends as real trends.",
+            "expression": [
+              "VAR _MaxDischarge =",
+              "    MAX ( Fact_Admissions[Discharge_Date] )",
+              "VAR _EligibleKeys =",
+              "    DISTINCT (",
+              "        SELECTCOLUMNS (",
+              "            FILTER (",
+              "                Fact_Admissions,",
+              "                Fact_Admissions[Discharge_Date] <= _MaxDischarge - 30",
+              "            ),",
+              "            \"Patient_ID\", Fact_Admissions[Patient_ID],",
+              "            \"Discharge_Date\", Fact_Admissions[Discharge_Date]",
+              "        )",
+              "    )",
+              "VAR _FollowUpKeys =",
+              "    DISTINCT (",
+              "        SELECTCOLUMNS (",
+              "            FILTER (",
+              "                Fact_FollowUp,",
+              "                Fact_FollowUp[FollowUp_Within_30d] = 1",
+              "            ),",
+              "            \"Patient_ID\", Fact_FollowUp[Patient_ID],",
+              "            \"Discharge_Date\", Fact_FollowUp[Discharge_Date]",
+              "        )",
+              "    )",
+              "VAR _Matched =",
+              "    COUNTROWS ( INTERSECT ( _EligibleKeys, _FollowUpKeys ) )",
+              "RETURN",
+              "    DIVIDE ( _Matched, [Eligible Discharges (30d)], 0 )"
+            ],
+            "formatString": "0.0%",
+            "lineageTag": "07d5ded9-ec26-4770-ac2a-63a319c28651"
+          },
+          {
+            "name": "Follow-Up Rate 30d (Strict)",
+            "description": "AUDIT-CORRECTED: 28.1% (18,673 / 66,460). Same eligible-discharge denominator as the Corrected rate, but the follow-up visit must fall BEFORE the patient's next admission (earliest FollowUp_Date < Discharge_Date + Days_To_Next_Admission). Negative next-admission gaps (overlapping stays) make the next-admit date precede the discharge, so those follow-ups fail the strict test. APPROXIMATION: where (Patient_ID, Discharge_Date) is duplicated, the EARLIEST next-admission date among matching admission rows is used and a key counts as matched if ANY of its follow-up rows precedes it. 1,896 of the 20,569 corrected-rate follow-ups occurred on/after the next admission. 2010 coverage artefact applies - do not present 2010 trends as real trends.",
+            "expression": [
+              "VAR _MaxDischarge =",
+              "    MAX ( Fact_Admissions[Discharge_Date] )",
+              "VAR _Eligible =",
+              "    FILTER (",
+              "        Fact_Admissions,",
+              "        Fact_Admissions[Discharge_Date] <= _MaxDischarge - 30",
+              "    )",
+              "VAR _StrictCount =",
+              "    SUMX (",
+              "        _Eligible,",
+              "        VAR _PID = Fact_Admissions[Patient_ID]",
+              "        VAR _DD = Fact_Admissions[Discharge_Date]",
+              "        VAR _FirstFu =",
+              "            MINX (",
+              "                FILTER (",
+              "                    Fact_FollowUp,",
+              "                    Fact_FollowUp[Patient_ID] = _PID",
+              "                        && Fact_FollowUp[Discharge_Date] = _DD",
+              "                        && Fact_FollowUp[FollowUp_Within_30d] = 1",
+              "                ),",
+              "                Fact_FollowUp[FollowUp_Date]",
+              "            )",
+              "        VAR _NextAdmit =",
+              "            IF (",
+              "                ISBLANK ( Fact_Admissions[Days_To_Next_Admission] ),",
+              "                BLANK (),",
+              "                _DD + Fact_Admissions[Days_To_Next_Admission]",
+              "            )",
+              "        RETURN",
+              "            IF (",
+              "                NOT ISBLANK ( _FirstFu )",
+              "                    && ( ISBLANK ( _NextAdmit ) || _FirstFu < _NextAdmit ),",
+              "                1,",
+              "                0",
+              "            )",
+              "    )",
+              "RETURN",
+              "    DIVIDE ( _StrictCount, [Eligible Discharges (30d)], 0 )"
+            ],
+            "formatString": "0.0%",
+            "lineageTag": "3422563a-ce7b-40d7-be5a-a26a24abfc54"
+          },
+          {
+            "name": "Follow-Up Rate 30d (Naive)",
+            "description": "WRONG-DENOMINATOR comparison only - do NOT use as the headline: 37.9% (20,683 / 54,507). Denominator is only discharges that ever had a later outpatient visit, not all discharges. Kept so the old (wrong) number is visible next to the corrected 30.9%. AUDIT-CORRECTED (as a labelled wrong value).",
+            "expression": "DIVIDE ( SUM ( Fact_FollowUp[FollowUp_Within_30d] ), COUNTROWS ( Fact_FollowUp ), 0 )",
+            "formatString": "0.0%",
+            "lineageTag": "fceb794f-430e-4e99-9387-24c6914686b4"
+          },
+          {
+            "name": "Follow-Up Rate 2008-09",
+            "description": "AUDIT-CORRECTED sensitivity check: 34.5% (18,208 / 52,843) for discharges in 2008-2009 only, same eligible-discharge method as the Corrected rate. 2010 is excluded because its follow-up coverage collapses (only 45.4% of eligible 2010 discharges have ANY later follow-up record, vs 96.0% in 2008 and 86.5% in 2009) - a data-coverage artefact, NOT a care pattern. By year: 2008: 36.3% (9,983/27,517); 2009: 32.5% (8,225/25,326); 2010: 18.1% (2,461/13,617).",
+            "expression": [
+              "VAR _MaxDischarge =",
+              "    MAX ( Fact_Admissions[Discharge_Date] )",
+              "VAR _Eligible =",
+              "    FILTER (",
+              "        Fact_Admissions,",
+              "        Fact_Admissions[Discharge_Date] <= _MaxDischarge - 30",
+              "            && YEAR ( Fact_Admissions[Discharge_Date] ) IN { 2008, 2009 }",
+              "    )",
+              "VAR _EligibleKeys =",
+              "    DISTINCT (",
+              "        SELECTCOLUMNS (",
+              "            _Eligible,",
+              "            \"Patient_ID\", Fact_Admissions[Patient_ID],",
+              "            \"Discharge_Date\", Fact_Admissions[Discharge_Date]",
+              "        )",
+              "    )",
+              "VAR _FollowUpKeys =",
+              "    DISTINCT (",
+              "        SELECTCOLUMNS (",
+              "            FILTER (",
+              "                Fact_FollowUp,",
+              "                Fact_FollowUp[FollowUp_Within_30d] = 1",
+              "            ),",
+              "            \"Patient_ID\", Fact_FollowUp[Patient_ID],",
+              "            \"Discharge_Date\", Fact_FollowUp[Discharge_Date]",
+              "        )",
+              "    )",
+              "VAR _Matched =",
+              "    COUNTROWS ( INTERSECT ( _EligibleKeys, _FollowUpKeys ) )",
+              "RETURN",
+              "    DIVIDE ( _Matched, COUNTROWS ( _Eligible ), 0 )"
+            ],
+            "formatString": "0.0%",
+            "lineageTag": "f3f67425-27df-44d0-a94d-ab015dd834b9"
+          },
+          {
+            "name": "Median Days to Follow-Up",
+            "description": "AUDIT-VERIFIED: median 46 days. Prefer the median over the mean: the mean is 87.6 days with a tail to 970 days (the prep 'within 90 days' window was unenforced - 29.6% of follow-ups are > 90 days, 4.0% > 365 days).",
+            "expression": "MEDIAN ( Fact_FollowUp[Days_To_FollowUp] )",
+            "formatString": "0.0",
+            "lineageTag": "668d2f4b-d175-4bc4-852a-a4397f3ac7d3"
+          },
+          {
+            "name": "Avg Days to Follow-Up",
+            "description": "AUDIT-VERIFIED: mean 87.6 days, median 46, max 970 days. The long tail is a data flaw (prep 'within 90 days' unenforced), not a care pattern - show the median alongside this mean.",
+            "expression": "AVERAGE ( Fact_FollowUp[Days_To_FollowUp] )",
+            "formatString": "0.0",
+            "lineageTag": "52fefc14-f304-4ae2-be7d-7ceb5d21934f"
+          },
+          {
+            "name": "Total Claim Payments",
+            "description": "AUDIT-VERIFIED: $639,260,180 exactly. Includes 2,160 exactly-$0 payments and 55 negative payments (min -$8,000, probably adjustments / denied claims - undocumented); 679 payments sit at the $57,000 cap (top-coded, p99 = max). Synthetic CMS DE-SynPUF data, claims 2008-2010.",
+            "expression": "SUM ( Fact_Admissions[Claim_Payment] )",
+            "formatString": "$#,##0",
+            "lineageTag": "b3ff5471-9e75-42eb-b56b-86a6ce9c1649"
+          },
+          {
+            "name": "Avg Claim Payment",
+            "description": "AUDIT-VERIFIED: $9,573.63. Monthly average ranges $9,015-$10,427 across 2008-2010 (Nov 2010: $10,427). Includes $0 / negative / top-coded payments - see [Total Claim Payments].",
+            "expression": "AVERAGE ( Fact_Admissions[Claim_Payment] )",
+            "formatString": "$#,##0",
+            "lineageTag": "d0166b11-a06f-47b7-8ff8-fca8b3267dfa"
+          },
+          {
+            "name": "Avg Cost per Admitted Patient",
+            "description": "AUDIT-VERIFIED: $16,920.60. Per ADMITTED patient (37,780) - renamed from v2 'Avg Treatment Cost per Patient', which hid that it excludes the 74,974 Dim_Patient members never admitted. Synthetic CMS DE-SynPUF data.",
+            "expression": "DIVIDE ( [Total Claim Payments], [Total Patients], 0 )",
+            "formatString": "$#,##0",
+            "lineageTag": "579e6e80-d570-4abc-928e-019fc5773afe"
+          },
+          {
+            "name": "Admissions by Discharge Date",
+            "description": "AUDIT-VERIFIED (method). The real discharge-based admission count, using the INACTIVE Dim_Date[Date] -> Fact_Admissions[Discharge_Date] relationship via USERELATIONSHIP. Use for discharge-date visuals (readmissions, follow-up denominators); the default Admit_Date relationship answers a different question.",
+            "expression": "CALCULATE ( [Total Admissions], USERELATIONSHIP ( Dim_Date[Date], Fact_Admissions[Discharge_Date] ) )",
+            "formatString": "#,##0",
+            "lineageTag": "e8959451-d26c-42cd-93f9-58ec04456fb5"
+          },
+          {
+            "name": "Admissions YoY %",
+            "description": "AUDIT-VERIFIED (method). Year-over-year change in admissions by Admit_Date (SAMEPERIODLASTYEAR on the contiguous Dim_Date). 2010 YoY is NOT valid: 2010 admissions thin out sharply (Dec 2010: 257 vs 1,535-2,588/month in 2008) because of data coverage, not a real trend.",
+            "expression": [
+              "VAR _MaxYear =",
+              "    YEAR ( MAX ( Fact_Admissions[Discharge_Date] ) )",
+              "VAR _CurrentYear =",
+              "    CALCULATE (",
+              "        [Total Admissions],",
+              "        FILTER ( Dim_Date, Dim_Date[Year] = _MaxYear - 1 )",
+              "    )",
+              "VAR _PriorYear =",
+              "    CALCULATE (",
+              "        [Total Admissions],",
+              "        FILTER ( Dim_Date, Dim_Date[Year] = _MaxYear - 2 )",
+              "    )",
+              "RETURN",
+              "    DIVIDE ( _CurrentYear - _PriorYear, _PriorYear, 0 )"
+            ],
+            "formatString": "0.0%",
+            "lineageTag": "0e0c3890-c0eb-4c6e-a0ac-c5ec080b16ad"
+          },
+          {
+            "name": "Admissions YTD",
+            "description": "AUDIT-VERIFIED (method). Year-to-date admissions by Admit_Date. 2010 YTD is coverage-affected (see [Admissions YoY %]) - do not present 2010 trends as real trends.",
+            "expression": "CALCULATE ( [Total Admissions], DATESYTD ( Dim_Date[Date] ) )",
+            "formatString": "#,##0",
+            "lineageTag": "46463867-7d8e-49fa-9962-d2b54477aa4a"
+          },
+          {
+            "name": "Readmission Rate — Diabetes",
+            "description": "AUDIT-VERIFIED: 10.71% (n=35,982 admissions). NAIVE 30-day rate (not censoring-adjusted) so it matches the audit exactly. EXCLUSION: 818 admissions (482 patients) missing from Dim_Patient are silently excluded from BOTH the with- and without-condition sides; their readmission rate is 12.22%, the highest group. Chronic flags are 1 = yes, 2 = no, converted from text in M.",
+            "expression": "CALCULATE ( [Readmission Rate 30d (Naive)], Dim_Patient[Chronic_DIABETES] = 1 )",
+            "formatString": "0.0%",
+            "lineageTag": "a45a22b8-bf5e-47ac-aea6-1c0d3d4b55ca"
+          },
+          {
+            "name": "Readmission Rate — No Diabetes",
+            "description": "AUDIT-VERIFIED: 9.21% (n=29,973 admissions). NAIVE 30-day rate; same 818-admission missing-patient exclusion as [Readmission Rate — Diabetes].",
+            "expression": "CALCULATE ( [Readmission Rate 30d (Naive)], Dim_Patient[Chronic_DIABETES] = 2 )",
+            "formatString": "0.0%",
+            "lineageTag": "e2a96597-393d-4b83-abb4-6c6409d4dafb"
+          },
+          {
+            "name": "Readmission Rate — CHF",
+            "description": "AUDIT-VERIFIED: 11.29% (n=34,238 admissions). NAIVE 30-day rate; same 818-admission missing-patient exclusion as [Readmission Rate — Diabetes].",
+            "expression": "CALCULATE ( [Readmission Rate 30d (Naive)], Dim_Patient[Chronic_CHF] = 1 )",
+            "formatString": "0.0%",
+            "lineageTag": "fa667364-f26e-4800-b297-ebe69da993b2"
+          },
+          {
+            "name": "Readmission Rate — No CHF",
+            "description": "AUDIT-VERIFIED: 8.66% (n=31,717 admissions). NAIVE 30-day rate; same 818-admission missing-patient exclusion as [Readmission Rate — Diabetes].",
+            "expression": "CALCULATE ( [Readmission Rate 30d (Naive)], Dim_Patient[Chronic_CHF] = 2 )",
+            "formatString": "0.0%",
+            "lineageTag": "d3edaff1-9db3-4cda-bb16-fa4a8e81a58c"
+          },
+          {
+            "name": "Readmission Rate — COPD",
+            "description": "AUDIT-VERIFIED: 11.44% (n=15,695 admissions). NAIVE 30-day rate; same 818-admission missing-patient exclusion as [Readmission Rate — Diabetes].",
+            "expression": "CALCULATE ( [Readmission Rate 30d (Naive)], Dim_Patient[Chronic_COPD] = 1 )",
+            "formatString": "0.0%",
+            "lineageTag": "b6993459-88bd-45f7-a7a3-1db24d9058a6"
+          },
+          {
+            "name": "Readmission Rate — No COPD",
+            "description": "AUDIT-VERIFIED: 9.59% (n=50,260 admissions). NAIVE 30-day rate; same 818-admission missing-patient exclusion as [Readmission Rate — Diabetes].",
+            "expression": "CALCULATE ( [Readmission Rate 30d (Naive)], Dim_Patient[Chronic_COPD] = 2 )",
+            "formatString": "0.0%",
+            "lineageTag": "b006445a-bdd1-4d76-9749-c4f974d69407"
+          },
+          {
+            "name": "Total Drug Cost (Sample)",
+            "annotations": [
+              {
+                "name": "Sample",
+                "value": "3.6% PDE sample: 200,000 of 5,552,421 Prescription Drug Event rows. This is a SAMPLE total, not the population total (~$339M implied)."
+              }
+            ],
+            "description": "AUDIT-VERIFIED: $12,220,640 - SAMPLE total, NOT the population total. Fact_Prescriptions is a 3.6% random sample (200,000 of 5,552,421 PDE rows); implied population total ~$339M. Label '(Sample)' on every visual. 19,866 sampled rows (9.9%) have $0 drug cost. Synthetic CMS DE-SynPUF data.",
+            "expression": "SUM ( Fact_Prescriptions[Total_Drug_Cost] )",
+            "formatString": "$#,##0",
+            "lineageTag": "b86bb4b0-4012-4ef5-9fa2-fe7db8ae3401"
+          },
+          {
+            "name": "Total Patient Pay (Sample)",
+            "annotations": [
+              {
+                "name": "Sample",
+                "value": "3.6% PDE sample: 200,000 of 5,552,421 Prescription Drug Event rows. This is a SAMPLE total, not the population total (~$339M implied)."
+              }
+            ],
+            "description": "AUDIT-VERIFIED: $2,051,590 (16.79% of sampled drug cost). 3.6% PDE sample - label '(Sample)' on every visual.",
+            "expression": "SUM ( Fact_Prescriptions[Patient_Pay] )",
+            "formatString": "$#,##0",
+            "lineageTag": "7f0fe2e6-b992-4f4c-8ba1-087ef1c5e6ac"
+          },
+          {
+            "name": "Plan Paid (Sample)",
+            "annotations": [
+              {
+                "name": "Sample",
+                "value": "3.6% PDE sample: 200,000 of 5,552,421 Prescription Drug Event rows. This is a SAMPLE total, not the population total (~$339M implied)."
+              }
+            ],
+            "description": "AUDIT-VERIFIED: $10,169,050 (83.2% of sampled drug cost). 3.6% PDE sample - label '(Sample)' on every visual.",
+            "expression": "[Total Drug Cost (Sample)] - [Total Patient Pay (Sample)]",
+            "formatString": "$#,##0",
+            "lineageTag": "b758639b-3116-4533-99e7-ed7402793475"
+          },
+          {
+            "name": "Patient Pay Share (Sample)",
+            "annotations": [
+              {
+                "name": "Sample",
+                "value": "3.6% PDE sample: 200,000 of 5,552,421 Prescription Drug Event rows. This is a SAMPLE total, not the population total (~$339M implied)."
+              }
+            ],
+            "description": "AUDIT-VERIFIED: 16.79% overall; monthly patient-pay share ranges 15.9-18.2% (not 16-17%). 3.6% PDE sample - label '(Sample)' on every visual.",
+            "expression": "DIVIDE ( [Total Patient Pay (Sample)], [Total Drug Cost (Sample)], 0 )",
+            "formatString": "0.0%",
+            "lineageTag": "0c3722b9-a28f-41fd-af05-1f815d4baba9"
+          },
+          {
+            "name": "Avg Drug Cost per Patient (Sample)",
+            "annotations": [
+              {
+                "name": "Sample",
+                "value": "3.6% PDE sample: 200,000 of 5,552,421 Prescription Drug Event rows. This is a SAMPLE total, not the population total (~$339M implied)."
+              }
+            ],
+            "description": "AUDIT-VERIFIED: $200.55 (= $12,220,640 / 60,937 sampled patients). 3.6% PDE sample - label '(Sample)' on every visual.",
+            "expression": "DIVIDE ( [Total Drug Cost (Sample)], DISTINCTCOUNT ( Fact_Prescriptions[Patient_ID] ), 0 )",
+            "formatString": "$#,##0",
+            "lineageTag": "717ac438-f814-44f0-8af0-882ad4ae8d09"
+          },
+          {
+            "name": "Avg Fills per Patient (Sample)",
+            "annotations": [
+              {
+                "name": "Sample",
+                "value": "3.6% PDE sample: 200,000 of 5,552,421 Prescription Drug Event rows. This is a SAMPLE total, not the population total (~$339M implied)."
+              }
+            ],
+            "description": "AUDIT-VERIFIED: 3.28 fills per patient (200,000 sampled PDE rows / 60,937 sampled patients). 'Fills' = sampled PDE rows, not distinct prescriptions. 3.6% PDE sample - label '(Sample)' on every visual.",
+            "expression": "DIVIDE ( COUNTROWS ( Fact_Prescriptions ), DISTINCTCOUNT ( Fact_Prescriptions[Patient_ID] ), 0 )",
+            "formatString": "0.00",
+            "lineageTag": "f9e950a9-cfe8-47b6-986b-732b698d23f5"
+          },
+          {
+            "name": "Total SKUs",
+            "description": "AUDIT-VERIFIED: 106 SKUs (snapshot 2026-11-04). Independently generated synthetic pharmacy data (seed 42) - never joined to patients at patient level.",
+            "expression": "COUNTROWS ( Fact_Inventory )",
+            "formatString": "#,##0",
+            "lineageTag": "71f1b908-2d4c-4ced-a2d0-247647dc116a"
+          },
+          {
+            "name": "SKUs In Stock",
+            "description": "AUDIT-VERIFIED: 103 of 106 SKUs in stock (3 stockouts). Snapshot 2026-11-04.",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Inventory ), Fact_Inventory[Current_Stock] > 0 )",
+            "formatString": "#,##0",
+            "lineageTag": "cf149733-8ec8-48f1-a3f7-7729edb796da"
+          },
+          {
+            "name": "In-Stock Rate",
+            "description": "AUDIT-VERIFIED: 97.17% (103 / 106). Snapshot 2026-11-04.",
+            "expression": "DIVIDE ( [SKUs In Stock], [Total SKUs], 0 )",
+            "formatString": "0.0%",
+            "lineageTag": "9e12b214-bc69-4221-8054-3a8145a24941"
+          },
+          {
+            "name": "Inventory Value",
+            "description": "AUDIT-VERIFIED: $1,813,120.25 as of snapshot 2026-11-04 (SUM of Current_Stock x Unit_Cost). Top stock-value category: Antidiabetic $930,508.47.",
+            "expression": "SUMX ( Fact_Inventory, Fact_Inventory[StockValue] )",
+            "formatString": "$#,##0",
+            "lineageTag": "2e92f60b-6f9a-4fba-8d8b-57cf4527f340"
+          },
+          {
+            "name": "Total Revenue (Pharmacy)",
+            "description": "AUDIT-VERIFIED: $20,030,677.72 (12 months Nov 2025 - Oct 2026). Synthetic pharmacy sales data.",
+            "expression": "SUM ( Fact_Sales_Monthly[Revenue] )",
+            "formatString": "$#,##0",
+            "lineageTag": "2b5c4ef6-9b53-4f27-8b30-574156e80798"
+          },
+          {
+            "name": "Total Cost (Pharmacy)",
+            "description": "AUDIT-VERIFIED: $12,932,980.25 (12 months Nov 2025 - Oct 2026). Also the numerator of [Stock Turns]. Synthetic pharmacy sales data.",
+            "expression": "SUM ( Fact_Sales_Monthly[Cost] )",
+            "formatString": "$#,##0",
+            "lineageTag": "891c6e61-d7a6-41ce-a4af-a0a65a87768c"
+          },
+          {
+            "name": "Gross Margin %",
+            "description": "AUDIT-VERIFIED: 35.43% (revenue $20,030,677.72, cost $12,932,980.25). Synthetic pharmacy sales data.",
+            "expression": "DIVIDE ( [Total Revenue (Pharmacy)] - [Total Cost (Pharmacy)], [Total Revenue (Pharmacy)], 0 )",
+            "formatString": "0.0%",
+            "lineageTag": "19f11684-5819-4ac1-b212-02cfd26a1512"
+          },
+          {
+            "name": "Stock Turns",
+            "description": "AUDIT-VERIFIED arithmetic: 7.13 (= 12-month COGS $12,932,980.25 / inventory $1,813,120.25). PROXY: the denominator is a single snapshot inventory value (2026-11-04), not an average over the year; a true average needs multiple snapshots. Say so on the page.",
+            "expression": "DIVIDE ( [Total Cost (Pharmacy)], [Inventory Value], 0 )",
+            "formatString": "0.00",
+            "lineageTag": "d7a4b9e4-3dc2-4348-b20c-db64611c08e6"
+          },
+          {
+            "name": "Expiring Value (90d)",
+            "description": "AUDIT-VERIFIED: $89,036.77 at risk. DaysToExpiry is anchored to Snapshot_Date (2026-11-04), NOT TODAY(). The stockout SKU among the 9 expiring contributes $0 (stock 0).",
+            "expression": "SUMX ( FILTER ( Fact_Inventory, Fact_Inventory[DaysToExpiry] <= 90 ), Fact_Inventory[StockValue] )",
+            "formatString": "$#,##0",
+            "lineageTag": "c27733f4-f28f-4b25-bccc-f05b3ae85ad5"
+          },
+          {
+            "name": "SKUs Expiring (90d)",
+            "description": "AUDIT-VERIFIED: 9 SKUs with DaysToExpiry <= 90 as of snapshot 2026-11-04 (first: Clotrimazole 1%, expires 2026-11-13). One of the 9 (Zinc 50mg) is already a stockout. Anchored to Snapshot_Date, NOT TODAY().",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Inventory ), Fact_Inventory[DaysToExpiry] <= 90 )",
+            "formatString": "#,##0",
+            "lineageTag": "7fddf05e-a74d-4202-8e5f-8d93833599d4"
+          },
+          {
+            "name": "SKUs Needing Reorder",
+            "description": "AUDIT-CORRECTED: 14 SKUs with under 7 days of stock and stock > 0 (was published as 4). The 4 was the top-4 by urgency: Enalapril 10mg (312 stock, 2.8d), Paracetamol 500mg (422, 2.8d), Albendazole 400mg (105, 2.9d), Vitamin C 1000mg (121, 3.1d) - note 'Vitamin C 1000mg' names TWO SKUs. Snapshot 2026-11-04.",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Inventory ), Fact_Inventory[DaysOfStock] < 7, Fact_Inventory[Current_Stock] > 0 )",
+            "formatString": "#,##0",
+            "lineageTag": "0641fbfb-9c63-4e11-b886-087143f80a88"
+          },
+          {
+            "name": "SKUs Below Reorder Level",
+            "description": "AUDIT-VERIFIED: 29 SKUs sit below their Reorder_Level. Reorder_Level is the generator threshold (Avg_Daily_Sales x 14) - a different rule from the 30-day-cover ReorderQty used by [Reorder Value]. Snapshot 2026-11-04.",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Inventory ), Fact_Inventory[Current_Stock] < Fact_Inventory[Reorder_Level] )",
+            "formatString": "#,##0",
+            "lineageTag": "6fefdfbc-cde6-4b3e-b9c5-301c28dafcf8"
+          },
+          {
+            "name": "Reorder Value",
+            "description": "AUDIT-VERIFIED (method). Cost of ordering ReorderQty (30-day cover: Avg_Daily_Sales x 30 - Current_Stock) for every SKU. Reorder_Level (= Avg_Daily_Sales x 14) is a separate generator threshold, not used here. Snapshot 2026-11-04.",
+            "expression": "SUMX ( Fact_Inventory, Fact_Inventory[ReorderQty] * Fact_Inventory[Unit_Cost] )",
+            "formatString": "$#,##0",
+            "lineageTag": "7bf26e3b-9db8-44f0-9cce-efc24b7fc4e5"
+          },
+          {
+            "name": "Hospital Admissions",
+            "description": "AUDIT-VERIFIED (method). DAX replacement for Dim_Hospital's static Admissions column (dropped on load). Use in a Dim_Hospital context (e.g. top hospitals by admissions: 23006G 772, 1000AH 634, 3600NG 537, 1401RR 431, 2600ZT 422); unfiltered it equals [Total Admissions] because it responds to slicers and the static column did not.",
+            "expression": "COUNTROWS ( Fact_Admissions )",
+            "formatString": "#,##0",
+            "lineageTag": "632b5bb8-e82f-4953-a68c-808427a792fc"
+          },
+          {
+            "name": "Hospital Avg Payment",
+            "description": "AUDIT-VERIFIED (method). DAX replacement for Dim_Hospital's static Avg_Payment column (dropped on load). Responds to slicers; the static column did not.",
+            "expression": "AVERAGE ( Fact_Admissions[Claim_Payment] )",
+            "formatString": "$#,##0",
+            "lineageTag": "67db7ac3-510a-4f2e-9b64-77d41c7368a6"
+          },
+          {
+            "name": "Duplicate Claim IDs",
+            "description": "AUDIT-VERIFIED: 68 duplicate Claim_IDs (136 rows; distinct Claim_IDs 66,705 vs 66,773 rows). Claim_ID is NOT a unique key - same patient + same Claim_ID with different provider, admit dates and payments (split/transfer claim segments). Never use Claim_ID as a join key.",
+            "expression": "COUNTROWS ( Fact_Admissions ) - DISTINCTCOUNT ( Fact_Admissions[Claim_ID] )",
+            "formatString": "#,##0",
+            "lineageTag": "9b0556b9-1952-49fa-9137-22480227ad56"
+          },
+          {
+            "name": "Duplicate Admit Pairs",
+            "description": "AUDIT-VERIFIED: 160 (Patient_ID, Admit_Date) pairs occurring more than once (320 rows) - same patient admitted twice on the same date (overlapping/transfer stays).",
+            "expression": "COUNTROWS ( FILTER ( SUMMARIZE ( Fact_Admissions, Fact_Admissions[Patient_ID], Fact_Admissions[Admit_Date], \"PairRows\", COUNTROWS ( Fact_Admissions ) ), [PairRows] > 1 ) )",
+            "formatString": "#,##0",
+            "lineageTag": "16446f39-f235-491f-8b73-d465832ae6f5"
+          },
+          {
+            "name": "Missing Primary Diagnosis",
+            "description": "AUDIT-VERIFIED: 95 rows (0.14%) with NULL Primary_Diagnosis. Genuine NULLs (no 'Unknown' placeholder strings).",
+            "expression": "COUNTBLANK ( Fact_Admissions[Primary_Diagnosis] )",
+            "formatString": "#,##0",
+            "lineageTag": "83050507-8c7e-4c1a-a978-07cf634856d8"
+          },
+          {
+            "name": "Missing Admitting Diagnosis",
+            "description": "AUDIT-VERIFIED: 599 rows (0.90%) with NULL Admitting_Diagnosis. Genuine NULLs (no 'Unknown' placeholder strings).",
+            "expression": "COUNTBLANK ( Fact_Admissions[Admitting_Diagnosis] )",
+            "formatString": "#,##0",
+            "lineageTag": "248dd268-ad0c-47ce-8a6e-544f3b7342d5"
+          },
+          {
+            "name": "Zero Claim Payments",
+            "description": "AUDIT-VERIFIED: 2,160 claims (3.3% of claims are <= $0 including these) with exactly $0 payment - probably adjustments / denied claims (undocumented).",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Admissions ), Fact_Admissions[Claim_Payment] = 0 )",
+            "formatString": "#,##0",
+            "lineageTag": "2474d65b-5f03-4e20-bd3a-27ab48da6dfe"
+          },
+          {
+            "name": "Negative Claim Payments",
+            "description": "AUDIT-VERIFIED: 55 claims with negative payment (min -$8,000) - probably adjustments / denied claims (undocumented).",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Admissions ), Fact_Admissions[Claim_Payment] < 0 )",
+            "formatString": "#,##0",
+            "lineageTag": "213cff85-62d8-4f72-a4dd-d54ba617b95e"
+          },
+          {
+            "name": "Top-Coded Payments ($57,000)",
+            "description": "AUDIT-VERIFIED: 679 claims (1.0%) at exactly $57,000 - p99 = max, a point mass at the cap, i.e. payments look top-coded at $57,000 (p50 $7,000, p90 $19,000, p95 $29,000).",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Admissions ), Fact_Admissions[Claim_Payment] = 57000 )",
+            "formatString": "#,##0",
+            "lineageTag": "e6d2ce22-507a-4669-9f51-967f42fc2337"
+          },
+          {
+            "name": "Admissions Missing from Dim_Patient",
+            "description": "AUDIT-VERIFIED: 818 admissions (482 distinct patients) whose Patient_ID has no Dim_Patient row (patients in the claims files but absent from the 2010 Beneficiary Summary). Their readmission rate is 12.22%, the highest group, and they are silently excluded from BOTH sides of the chronic-condition comparisons.",
+            "expression": "COUNTROWS ( FILTER ( Fact_Admissions, ISBLANK ( RELATED ( Dim_Patient[Patient_ID] ) ) ) )",
+            "formatString": "#,##0",
+            "lineageTag": "669efc0a-8ded-4dfc-9141-c3e94eb683b6"
+          },
+          {
+            "name": "Prescriptions Missing Patient",
+            "description": "AUDIT-VERIFIED: 2,063 prescription rows (1,013 distinct patients) whose Patient_ID has no Dim_Patient row. Same cause as [Admissions Missing from Dim_Patient].",
+            "expression": "COUNTROWS ( FILTER ( Fact_Prescriptions, ISBLANK ( RELATED ( Dim_Patient[Patient_ID] ) ) ) )",
+            "formatString": "#,##0",
+            "lineageTag": "29ff528b-d151-4fa2-8678-599ec411a2d6"
+          },
+          {
+            "name": "Orphaned 2007 Admissions",
+            "description": "AUDIT-VERIFIED: should read 0 after the Dim_Date extension to 2007-11-01 (was 226 admissions with Admit_Date from 2007-11-27, avg payment $12,473, avg LOS 11.9d, all discharged 2008). Self-checking: implemented as admissions with Admit_Date < MIN(Dim_Date[Date]), so it reads > 0 if Dim_Date ever stops covering the claims range.",
+            "expression": "COUNTROWS ( FILTER ( Fact_Admissions, Fact_Admissions[Admit_Date] < MIN ( Dim_Date[Date] ) ) )",
+            "formatString": "#,##0",
+            "lineageTag": "aad72d2a-3f3f-4c75-9fcb-5c9c820fc952"
+          },
+          {
+            "name": "Follow-Up Target Value",
+            "description": "User-set follow-up target, default 35%. NOT a benchmark - no basis in the data or any external benchmark is cited (the v2 50% gauge target was arbitrary). Compare against [Follow-Up Rate 30d (Corrected)] (30.9%) via [Follow-Up Gap to Target]. AUDIT-CORRECTED (default changed 50% -> 35% as a neutral starting point, still not a benchmark).",
+            "expression": "SELECTEDVALUE ( 'Follow-Up Target'[Follow-Up Target %], 35 ) / 100",
+            "formatString": "0.0%",
+            "lineageTag": "0ad95973-4409-45e9-a5f2-c72b6523632c"
+          },
+          {
+            "name": "Follow-Up Gap to Target",
+            "description": "AUDIT-VERIFIED (method). Target minus actual corrected follow-up rate (30.9%): positive = below target. Uses the corrected rate, never the naive 37.9%.",
+            "expression": "[Follow-Up Target Value] - [Follow-Up Rate 30d (Corrected)]",
+            "formatString": "0.0%",
+            "lineageTag": "549b9e2a-6c5e-479b-969c-d96667fabb43"
+          },
+          {
+            "name": "Reorder Qty (What-If)",
+            "description": "AUDIT-VERIFIED (method). Units to order at the selected cover-days (default 30, from the 'Reorder Cover Days' what-if table, 7-60 days). Same 30-day cover rule as the [ReorderQty] calculated column; Reorder_Level (Avg_Daily_Sales x 14) is a separate generator threshold, not used here. Snapshot 2026-11-04.",
+            "expression": "SUMX ( Fact_Inventory, MAX ( 0, Fact_Inventory[Avg_Daily_Sales] * SELECTEDVALUE ( 'Reorder Cover Days'[Cover Days], 30 ) - Fact_Inventory[Current_Stock] ) )",
+            "formatString": "#,##0",
+            "lineageTag": "b29c05f7-3807-4ffa-bcdd-65499761c9e0"
+          },
+          {
+            "name": "Follow-Up Within 30d (Count)",
+            "description": "Numerator of corrected follow-up rate. Python-validated Dec 11 2026: 20,569 of 66,460 eligible discharges.",
+            "expression": [
+              "VAR _MaxDischarge =",
+              "    MAX ( Fact_Admissions[Discharge_Date] )",
+              "VAR _EligibleKeys =",
+              "    DISTINCT ( SELECTCOLUMNS ( FILTER ( Fact_Admissions, Fact_Admissions[Discharge_Date] <= _MaxDischarge - 30 ), \"Patient_ID\", Fact_Admissions[Patient_ID], \"Discharge_Date\", Fact_Admissions[Discharge_Date] ) )",
+              "VAR _FollowUpKeys =",
+              "    DISTINCT ( SELECTCOLUMNS ( FILTER ( Fact_FollowUp, Fact_FollowUp[FollowUp_Within_30d] = 1 ), \"Patient_ID\", Fact_FollowUp[Patient_ID], \"Discharge_Date\", Fact_FollowUp[Discharge_Date] ) )",
+              "RETURN",
+              "    COUNTROWS ( INTERSECT ( _EligibleKeys, _FollowUpKeys ) )"
+            ],
+            "formatString": "#,##0",
+            "lineageTag": "18a48fb8-ba5d-4a2f-af4a-1e65f6792b8a"
+          },
+          {
+            "name": "Readmitted Within 30d (Count)",
+            "description": "Numerator of adjusted 30d readmission rate. Python-validated: 6,713 of 66,460 (10.10%).",
+            "expression": [
+              "VAR _MaxDischarge =",
+              "    MAX ( Fact_Admissions[Discharge_Date] )",
+              "RETURN",
+              "    COUNTROWS ( FILTER ( Fact_Admissions, Fact_Admissions[Discharge_Date] <= _MaxDischarge - 30 && NOT ( ISBLANK ( Fact_Admissions[Days_To_Next_Admission] ) ) && Fact_Admissions[Days_To_Next_Admission] >= 0 && Fact_Admissions[Days_To_Next_Admission] <= 30 ) )"
+            ],
+            "formatString": "#,##0",
+            "lineageTag": "68ec715a-8641-4c8b-a6ae-758a0782acdd"
+          },
+          {
+            "name": "Additional Follow-Ups to Target",
+            "description": "What-If: extra timely follow-ups to reach selected target. Python-validated at 35%: 2,692.",
+            "expression": "MAX ( 0, ROUND ( ( [Follow-Up Target Value] - [Follow-Up Rate 30d (Corrected)] ) * [Eligible Discharges (30d)], 0 ) )",
+            "formatString": "#,##0",
+            "lineageTag": "eb5477d1-a191-458b-ac54-8575f064459a"
+          },
+          {
+            "name": "Pareto Cumulative Cost %",
+            "description": "Pareto cumulative share by medication (ties share same cumulative). Python-validated: top 3 medications 31.0% of $12.93M pharmacy cost.",
+            "expression": [
+              "VAR _Total = CALCULATE ( [Total Cost (Pharmacy)], ALL ( Fact_Sales_Monthly[Medication] ) )",
+              "VAR _Current = [Total Cost (Pharmacy)]",
+              "VAR _Cumulative = SUMX ( ALL ( Fact_Sales_Monthly[Medication] ), VAR _MedCost = CALCULATE ( [Total Cost (Pharmacy)] ) RETURN IF ( _MedCost >= _Current, _MedCost, 0 ) )",
+              "RETURN DIVIDE ( _Cumulative, _Total, 0 )"
+            ],
+            "formatString": "0.0%",
+            "lineageTag": "cb0ff5a1-63ad-4968-b38d-b19b70f123f4"
+          },
+          {
+            "name": "DQ Checks Passed",
+            "description": "Automated DQ validation suite result (scripts/validate_data.py): 65 of 65 critical checks passed. Passing means checks ran and disclosed findings; source data still has the page-6 issues.",
+            "expression": "65",
+            "formatString": "#,##0",
+            "lineageTag": "f064de7b-87c1-46b5-9667-47151efe9af0"
+          },
+          {
+            "name": "DQ Checks Total",
+            "description": "Total automated DQ checks in validation suite.",
+            "expression": "65",
+            "formatString": "#,##0",
+            "lineageTag": "12644f2c-aadd-46df-8e8f-8f37627302bd"
+          },
+          {
+            "name": "Gauge Maximum (100%)",
+            "description": "Gauge axis maximum for percentage gauges.",
+            "expression": "1",
+            "formatString": "0%",
+            "lineageTag": "d40c3351-ebd9-4ac7-b5d1-c09002a1a0d6"
+          },
+          {
+            "name": "Cohort Eligible Discharges",
+            "description": "Eligible discharges in selected discharge month(s); full 30-day window.",
+            "expression": [
+              "VAR _Months = VALUES ( Dim_Date[Year_Month] )",
+              "VAR _MaxDischarge = MAXX ( ALL ( Fact_Admissions ), Fact_Admissions[Discharge_Date] )",
+              "RETURN COUNTROWS ( FILTER ( Fact_Admissions,",
+              "    Fact_Admissions[Discharge_Date] <= _MaxDischarge - 30",
+              "    && FORMAT ( Fact_Admissions[Discharge_Date], \"yyyy-MM\" ) IN _Months ) )"
+            ],
+            "formatString": "#,##0",
+            "lineageTag": "6b6d592d-f269-4e6c-8fd4-bd28233b76bf"
+          },
+          {
+            "name": "Cohort Follow-Up Rate 30d",
+            "description": "Distinct patient-discharge keys with follow-up <=30d / eligible discharge rows in cohort.",
+            "expression": [
+              "VAR _Months = VALUES ( Dim_Date[Year_Month] )",
+              "VAR _MaxDischarge = MAXX ( ALL ( Fact_Admissions ), Fact_Admissions[Discharge_Date] )",
+              "VAR _Eligible = FILTER ( Fact_Admissions,",
+              "    Fact_Admissions[Discharge_Date] <= _MaxDischarge - 30",
+              "    && FORMAT ( Fact_Admissions[Discharge_Date], \"yyyy-MM\" ) IN _Months )",
+              "VAR _EligibleKeys = DISTINCT ( SELECTCOLUMNS ( _Eligible, \"Patient_ID\", Fact_Admissions[Patient_ID], \"Discharge_Date\", Fact_Admissions[Discharge_Date] ) )",
+              "VAR _FollowUpKeys = DISTINCT ( SELECTCOLUMNS ( FILTER ( Fact_FollowUp, Fact_FollowUp[FollowUp_Within_30d] = 1 ), \"Patient_ID\", Fact_FollowUp[Patient_ID], \"Discharge_Date\", Fact_FollowUp[Discharge_Date] ) )",
+              "RETURN DIVIDE ( COUNTROWS ( INTERSECT ( _EligibleKeys, _FollowUpKeys ) ), COUNTROWS ( _Eligible ), 0 )"
+            ],
+            "formatString": "0.0%",
+            "lineageTag": "3c70a443-d2c6-4104-8566-8980f8c51254"
+          },
+          {
+            "name": "Cohort Readmission Rate 30d",
+            "description": "Readmitted within 30 days / eligible discharges in cohort.",
+            "expression": [
+              "VAR _Months = VALUES ( Dim_Date[Year_Month] )",
+              "VAR _MaxDischarge = MAXX ( ALL ( Fact_Admissions ), Fact_Admissions[Discharge_Date] )",
+              "VAR _Eligible = FILTER ( Fact_Admissions,",
+              "    Fact_Admissions[Discharge_Date] <= _MaxDischarge - 30",
+              "    && FORMAT ( Fact_Admissions[Discharge_Date], \"yyyy-MM\" ) IN _Months )",
+              "RETURN DIVIDE ( COUNTROWS ( FILTER ( _Eligible,",
+              "    NOT ISBLANK ( Fact_Admissions[Days_To_Next_Admission] )",
+              "    && Fact_Admissions[Days_To_Next_Admission] >= 0",
+              "    && Fact_Admissions[Days_To_Next_Admission] <= 30 ) ), COUNTROWS ( _Eligible ), 0 )"
+            ],
+            "formatString": "0.0%",
+            "lineageTag": "52b4f365-44a0-4510-9163-bdd188e3df51"
+          },
+          {
+            "name": "Cohort Median Days to Follow-Up",
+            "description": "Median days to follow-up for discharge cohort month(s).",
+            "expression": [
+              "VAR _Months = VALUES ( Dim_Date[Year_Month] )",
+              "RETURN MEDIANX ( FILTER ( Fact_FollowUp, FORMAT ( Fact_FollowUp[Discharge_Date], \"yyyy-MM\" ) IN _Months ),",
+              "    Fact_FollowUp[Days_To_FollowUp] )"
+            ],
+            "formatString": "0",
+            "lineageTag": "aae4d3cb-1a5d-48e4-b25d-1e5a49d5a499"
+          },
+          {
+            "name": "Claim Payments 2008",
+            "description": "Total claim payments, discharges in 2008.",
+            "expression": "CALCULATE ( SUM ( Fact_Admissions[Claim_Payment] ), FILTER ( ALL ( Fact_Admissions ), YEAR ( Fact_Admissions[Discharge_Date] ) = 2008 ) )",
+            "formatString": "$#,##0",
+            "lineageTag": "d7a84a49-11ad-441e-b990-ea154da0f471"
+          },
+          {
+            "name": "Discharges 2008",
+            "description": "Discharge rows in 2008.",
+            "expression": "COUNTROWS ( FILTER ( ALL ( Fact_Admissions ), YEAR ( Fact_Admissions[Discharge_Date] ) = 2008 ) )",
+            "formatString": "#,##0",
+            "lineageTag": "0c1a6b57-c01c-4c8f-b840-ceb15c6410f5"
+          },
+          {
+            "name": "Avg Claim Payment 2008",
+            "description": "Average claim payment, discharges in 2008.",
+            "expression": "DIVIDE ( [Claim Payments 2008], [Discharges 2008], 0 )",
+            "formatString": "$#,##0",
+            "lineageTag": "7fafcde6-1db3-4117-b9b3-a5ee4e091f5e"
+          },
+          {
+            "name": "Claim Payments 2009",
+            "description": "Total claim payments, discharges in 2009.",
+            "expression": "CALCULATE ( SUM ( Fact_Admissions[Claim_Payment] ), FILTER ( ALL ( Fact_Admissions ), YEAR ( Fact_Admissions[Discharge_Date] ) = 2009 ) )",
+            "formatString": "$#,##0",
+            "lineageTag": "90f4ee92-71c2-481f-9bbc-c0d77a50defc"
+          },
+          {
+            "name": "Discharges 2009",
+            "description": "Discharge rows in 2009.",
+            "expression": "COUNTROWS ( FILTER ( ALL ( Fact_Admissions ), YEAR ( Fact_Admissions[Discharge_Date] ) = 2009 ) )",
+            "formatString": "#,##0",
+            "lineageTag": "e070f62a-27da-4963-9214-84c91469c7f4"
+          },
+          {
+            "name": "Avg Claim Payment 2009",
+            "description": "Average claim payment, discharges in 2009.",
+            "expression": "DIVIDE ( [Claim Payments 2009], [Discharges 2009], 0 )",
+            "formatString": "$#,##0",
+            "lineageTag": "80d10355-2ce7-4d86-a113-f7a98cc629c7"
+          },
+          {
+            "name": "Payment Change 2008-2009 (Total)",
+            "description": "Total payment change 2009 vs 2008 (discharge year).",
+            "expression": "[Claim Payments 2009] - [Claim Payments 2008]",
+            "formatString": "$#,##0",
+            "lineageTag": "9047f343-545c-4153-a6f9-cb97a0a8f70f"
+          },
+          {
+            "name": "Variance Volume Effect",
+            "description": "Volume effect: change in discharges at 2008 average payment.",
+            "expression": "( [Discharges 2009] - [Discharges 2008] ) * [Avg Claim Payment 2008]",
+            "formatString": "$#,##0",
+            "lineageTag": "226d8e4c-0a13-4f25-ae6b-bef73e5b2fac"
+          },
+          {
+            "name": "Variance Avg-Payment Effect",
+            "description": "Avg-payment effect: change in average payment at 2008 volume.",
+            "expression": "( [Avg Claim Payment 2009] - [Avg Claim Payment 2008] ) * [Discharges 2008]",
+            "formatString": "$#,##0",
+            "lineageTag": "8c53f2ae-ca6c-4b39-8c73-3ddd15ebff3d"
+          },
+          {
+            "name": "Variance Interaction Effect",
+            "description": "Interaction (residual) effect; volume+price+interaction = total change.",
+            "expression": "( [Discharges 2009] - [Discharges 2008] ) * ( [Avg Claim Payment 2009] - [Avg Claim Payment 2008] )",
+            "formatString": "$#,##0",
+            "lineageTag": "6bf9a953-60d8-4511-b798-b2f0be35082c"
+          },
+          {
+            "name": "Benchmark Providers (≥100)",
+            "description": "Providers with at least 100 eligible discharges (benchmark population).",
+            "expression": [
+              "VAR _Providers = FILTER ( VALUES ( Fact_Admissions[Provider_Number] ),",
+              "    CALCULATE ( [Eligible Discharges (30d)] ) >= 100 )",
+              "RETURN COUNTROWS ( _Providers )"
+            ],
+            "formatString": "#,##0",
+            "lineageTag": "e47a8fdd-11c3-4b28-a281-42178f0290e7"
+          },
+          {
+            "name": "Benchmark Median Readmission",
+            "description": "Median provider Readmission, providers with >=100 eligible discharges.",
+            "expression": [
+              "VAR _Providers = FILTER ( VALUES ( Fact_Admissions[Provider_Number] ),",
+              "    CALCULATE ( [Eligible Discharges (30d)] ) >= 100 )",
+              "RETURN MEDIANX ( _Providers, CALCULATE ( [Readmission Rate 30d (Adjusted)] ) )"
+            ],
+            "formatString": "0.0%",
+            "lineageTag": "65707cfc-647c-4b53-929c-60767cbc7d07"
+          },
+          {
+            "name": "Benchmark Q1 Readmission",
+            "description": "25th percentile provider Readmission (>=100 eligible).",
+            "expression": [
+              "VAR _Providers = FILTER ( VALUES ( Fact_Admissions[Provider_Number] ),",
+              "    CALCULATE ( [Eligible Discharges (30d)] ) >= 100 )",
+              "RETURN PERCENTILEX.INC ( _Providers, CALCULATE ( [Readmission Rate 30d (Adjusted)] ), 0.25 )"
+            ],
+            "formatString": "0.0%",
+            "lineageTag": "053674d4-5ac4-43f2-9984-67f7343e5e46"
+          },
+          {
+            "name": "Benchmark Q3 Readmission",
+            "description": "75th percentile provider Readmission (>=100 eligible).",
+            "expression": [
+              "VAR _Providers = FILTER ( VALUES ( Fact_Admissions[Provider_Number] ),",
+              "    CALCULATE ( [Eligible Discharges (30d)] ) >= 100 )",
+              "RETURN PERCENTILEX.INC ( _Providers, CALCULATE ( [Readmission Rate 30d (Adjusted)] ), 0.75 )"
+            ],
+            "formatString": "0.0%",
+            "lineageTag": "ee35dcfc-6af7-471e-84a8-c6b31a23754f"
+          },
+          {
+            "name": "Benchmark Median LOS",
+            "description": "Median provider LOS, providers with >=100 eligible discharges.",
+            "expression": [
+              "VAR _Providers = FILTER ( VALUES ( Fact_Admissions[Provider_Number] ),",
+              "    CALCULATE ( [Eligible Discharges (30d)] ) >= 100 )",
+              "RETURN MEDIANX ( _Providers, CALCULATE ( [Avg Length of Stay (Days)] ) )"
+            ],
+            "formatString": "0.00",
+            "lineageTag": "bb8147dc-7221-46ea-9a48-715bb730fe4a"
+          },
+          {
+            "name": "Benchmark Q1 LOS",
+            "description": "25th percentile provider LOS (>=100 eligible).",
+            "expression": [
+              "VAR _Providers = FILTER ( VALUES ( Fact_Admissions[Provider_Number] ),",
+              "    CALCULATE ( [Eligible Discharges (30d)] ) >= 100 )",
+              "RETURN PERCENTILEX.INC ( _Providers, CALCULATE ( [Avg Length of Stay (Days)] ), 0.25 )"
+            ],
+            "formatString": "0.00",
+            "lineageTag": "ad2f7b95-da80-40ae-9529-3fdf585f24b4"
+          },
+          {
+            "name": "Benchmark Q3 LOS",
+            "description": "75th percentile provider LOS (>=100 eligible).",
+            "expression": [
+              "VAR _Providers = FILTER ( VALUES ( Fact_Admissions[Provider_Number] ),",
+              "    CALCULATE ( [Eligible Discharges (30d)] ) >= 100 )",
+              "RETURN PERCENTILEX.INC ( _Providers, CALCULATE ( [Avg Length of Stay (Days)] ), 0.75 )"
+            ],
+            "formatString": "0.00",
+            "lineageTag": "b895eb7f-7d1f-41bf-adcc-a9950216f7f9"
+          },
+          {
+            "name": "Benchmark Median Avg Payment",
+            "description": "Median provider Avg Payment, providers with >=100 eligible discharges.",
+            "expression": [
+              "VAR _Providers = FILTER ( VALUES ( Fact_Admissions[Provider_Number] ),",
+              "    CALCULATE ( [Eligible Discharges (30d)] ) >= 100 )",
+              "RETURN MEDIANX ( _Providers, CALCULATE ( [Avg Claim Payment] ) )"
+            ],
+            "formatString": "$#,##0",
+            "lineageTag": "1152b628-0002-4e9e-83ef-fd6b4a0ff5d2"
+          },
+          {
+            "name": "Benchmark Q1 Avg Payment",
+            "description": "25th percentile provider Avg Payment (>=100 eligible).",
+            "expression": [
+              "VAR _Providers = FILTER ( VALUES ( Fact_Admissions[Provider_Number] ),",
+              "    CALCULATE ( [Eligible Discharges (30d)] ) >= 100 )",
+              "RETURN PERCENTILEX.INC ( _Providers, CALCULATE ( [Avg Claim Payment] ), 0.25 )"
+            ],
+            "formatString": "$#,##0",
+            "lineageTag": "253451cc-3095-4da1-9637-3bc73fa11954"
+          },
+          {
+            "name": "Benchmark Q3 Avg Payment",
+            "description": "75th percentile provider Avg Payment (>=100 eligible).",
+            "expression": [
+              "VAR _Providers = FILTER ( VALUES ( Fact_Admissions[Provider_Number] ),",
+              "    CALCULATE ( [Eligible Discharges (30d)] ) >= 100 )",
+              "RETURN PERCENTILEX.INC ( _Providers, CALCULATE ( [Avg Claim Payment] ), 0.75 )"
+            ],
+            "formatString": "$#,##0",
+            "lineageTag": "3623241a-8f69-453f-a279-ba758b43e3b8"
+          },
+          {
+            "name": "Benchmark Median Follow-Up",
+            "description": "Median provider Follow-Up, providers with >=100 eligible discharges.",
+            "expression": [
+              "VAR _Providers = FILTER ( VALUES ( Fact_Admissions[Provider_Number] ),",
+              "    CALCULATE ( [Eligible Discharges (30d)] ) >= 100 )",
+              "RETURN MEDIANX ( _Providers, CALCULATE ( [Follow-Up Rate 30d (Corrected)] ) )"
+            ],
+            "formatString": "0.0%",
+            "lineageTag": "c9f35a0c-0111-44e4-8c1b-53bc59d9224e"
+          },
+          {
+            "name": "Benchmark Q1 Follow-Up",
+            "description": "25th percentile provider Follow-Up (>=100 eligible).",
+            "expression": [
+              "VAR _Providers = FILTER ( VALUES ( Fact_Admissions[Provider_Number] ),",
+              "    CALCULATE ( [Eligible Discharges (30d)] ) >= 100 )",
+              "RETURN PERCENTILEX.INC ( _Providers, CALCULATE ( [Follow-Up Rate 30d (Corrected)] ), 0.25 )"
+            ],
+            "formatString": "0.0%",
+            "lineageTag": "c10dbb9e-7284-4392-9463-cb93b05cd9a2"
+          },
+          {
+            "name": "Benchmark Q3 Follow-Up",
+            "description": "75th percentile provider Follow-Up (>=100 eligible).",
+            "expression": [
+              "VAR _Providers = FILTER ( VALUES ( Fact_Admissions[Provider_Number] ),",
+              "    CALCULATE ( [Eligible Discharges (30d)] ) >= 100 )",
+              "RETURN PERCENTILEX.INC ( _Providers, CALCULATE ( [Follow-Up Rate 30d (Corrected)] ), 0.75 )"
+            ],
+            "formatString": "0.0%",
+            "lineageTag": "0d2fdbbe-ac99-412f-9cdc-bcc6915b38d8"
+          },
+          {
+            "name": "Insight Follow-Up Gap",
+            "description": "Dynamic insight: follow-up vs selected What-If target.",
+            "expression": "FORMAT ( [Follow-Up Rate 30d (Corrected)], \"0.0%\", \"en-US\" ) & \" vs \" & FORMAT ( [Follow-Up Target Value], \"0%\", \"en-US\" ) & \" target — gap \" & FORMAT ( [Follow-Up Gap to Target] * 100, \"0.0\", \"en-US\" ) & \" pts (\" & FORMAT ( [Additional Follow-Ups to Target], \"#,##0\", \"en-US\" ) & \" more).\"",
+            "lineageTag": "fdbcafab-8916-4a0b-8016-662d3465e698"
+          },
+          {
+            "name": "Insight Week-One Readmissions",
+            "description": "Dynamic insight: share of 30-day readmissions in first 7 days.",
+            "expression": [
+              "VAR _Share = DIVIDE ( [Readmission Rate 7d (Adjusted)], [Readmission Rate 30d (Adjusted)], 0 )",
+              "RETURN FORMAT ( _Share, \"0.0%\", \"en-US\" ) & \" of 30-day readmissions occur within 7 days.\""
+            ],
+            "lineageTag": "5b6e788e-20c5-4a39-9f65-0ba54ef30776"
+          },
+          {
+            "name": "Insight Cost Concentration",
+            "description": "Dynamic insight: top-10 provider share of claim payments.",
+            "expression": [
+              "VAR _Top10 = SUMX ( TOPN ( 10, VALUES ( Fact_Admissions[Provider_Number] ), CALCULATE ( SUM ( Fact_Admissions[Claim_Payment] ) ), DESC ), CALCULATE ( SUM ( Fact_Admissions[Claim_Payment] ) ) )",
+              "RETURN \"Top 10 of \" & FORMAT ( DISTINCTCOUNT ( Fact_Admissions[Provider_Number] ), \"#,##0\", \"en-US\" ) & \" providers = \" & FORMAT ( DIVIDE ( _Top10, [Total Claim Payments], 0 ), \"0.0%\", \"en-US\" ) & \" of payments.\""
+            ],
+            "lineageTag": "7f38acd9-ee9c-4914-862a-100e7c92b62f"
+          },
+          {
+            "name": "Insight Cohort Trend",
+            "description": "Dynamic insight: discharge-cohort follow-up 2008 vs 2009.",
+            "expression": [
+              "VAR _FU08 = CALCULATE ( [Cohort Follow-Up Rate 30d], FILTER ( ALL ( Dim_Date ), Dim_Date[Year] = 2008 ), USERELATIONSHIP ( Fact_Admissions[Discharge_Date], Dim_Date[Date] ) )",
+              "VAR _FU09 = CALCULATE ( [Cohort Follow-Up Rate 30d], FILTER ( ALL ( Dim_Date ), Dim_Date[Year] = 2009 ), USERELATIONSHIP ( Fact_Admissions[Discharge_Date], Dim_Date[Date] ) )",
+              "RETURN FORMAT ( _FU08, \"0.0%\", \"en-US\" ) & \" (2008) → \" & FORMAT ( _FU09, \"0.0%\", \"en-US\" ) & \" (2009); 2010 breaks.\""
+            ],
+            "lineageTag": "731f96a8-a80e-44a3-90df-8a8b6cb10486"
+          },
+          {
+            "name": "Insight Executive Summary",
+            "description": "Combined dynamic executive insight.",
+            "expression": "[Insight Follow-Up Gap] & \" \" & [Insight Week-One Readmissions]",
+            "lineageTag": "39c5caed-7305-4e65-b913-0bb61892435b"
+          }
+        ]
+      },
+      {
+        "name": "Follow-Up Target",
+        "annotations": [
+          {
+            "name": "WhatIfParameter",
+            "value": "What-if parameter 0-100 step 5, default 35 (see [Follow-Up Target Value]). NOT a benchmark. Bound by the report P5 slicer to queryRef 'Follow-Up Target.Follow-Up Target %'."
+          }
+        ],
+        "columns": [
+          {
+            "name": "Follow-Up Target %",
+            "dataType": "int64",
+            "isNameInferred": false,
+            "lineageTag": "ced80842-bcf5-408e-ae03-21e8445e8ecd",
+            "sourceColumn": "[Value]",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "lineageTag": "f60fe75a-8f4d-40f5-85f9-30244d7e6208",
+        "partitions": [
+          {
+            "name": "Follow-Up Target",
+            "mode": "import",
+            "source": {
+              "expression": "GENERATESERIES(0, 100, 5)",
+              "type": "calculated"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Reorder Cover Days",
+        "annotations": [
+          {
+            "name": "WhatIfParameter",
+            "value": "What-if parameter 7-60 step 1, default 30 (see [Reorder Qty (What-If)]). Column name is exactly 'Cover Days'."
+          }
+        ],
+        "columns": [
+          {
+            "name": "Cover Days",
+            "dataType": "int64",
+            "isNameInferred": false,
+            "lineageTag": "7584130e-670a-4789-b224-6100336607a0",
+            "sourceColumn": "[Value]",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "lineageTag": "d640cf6c-5277-4cf0-91be-dacc5aec3e43",
+        "partitions": [
+          {
+            "name": "Reorder Cover Days",
+            "mode": "import",
+            "source": {
+              "expression": "GENERATESERIES(7, 60, 1)",
+              "type": "calculated"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 2133.6896871402651,
+            "y": 609.5123416802553
+          },
+          "nodeIndex": "_Measures",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1320.8040881974193,
+            "y": 704.92368650714263
+          },
+          "nodeIndex": "Dim_Date",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1737.3271073713895,
+            "y": 298.49221802999296
+          },
+          "nodeIndex": "Dim_Hospital",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 402.35196055536153,
+            "y": 0
+          },
+          "nodeIndex": "Dim_Medication",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1008.1441623572312,
+            "y": 770.89666746459693
+          },
+          "nodeIndex": "Dim_Month",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1624.006852070959,
+            "y": 1219.0246833605106
+          },
+          "nodeIndex": "Dim_Patient",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 694.24277845964139
+          },
+          "nodeIndex": "Dim_Supplier",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1606.1503233918243,
+            "y": 494.77278172651188
+          },
+          "nodeIndex": "Fact_Admissions",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 959.375011645939,
+            "y": 991.84493317804379
+          },
+          "nodeIndex": "Fact_DrugCost_Monthly",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1027.817619691881,
+            "y": 170.54085490934051
+          },
+          "nodeIndex": "Fact_FollowUp",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 395.44833373229847,
+            "y": 595.408246704373
+          },
+          "nodeIndex": "Fact_Inventory",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1716.2524219297179,
+            "y": 809.57634962821214
+          },
+          "nodeIndex": "Fact_Prescriptions",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 632.3692859595825,
+            "y": 385.44833373229847
+          },
+          "nodeIndex": "Fact_Sales_Monthly",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2530.05226690914,
+            "y": 659.5123416802553
+          },
+          "nodeIndex": "Follow-Up Target",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2926.4148466780152,
+            "y": 659.5123416802553
+          },
+          "nodeIndex": "Reorder Cover Days",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
