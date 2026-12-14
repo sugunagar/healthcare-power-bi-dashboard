@@ -1,0 +1,107 @@
+SKU_ID,Medication_ID,Medication,Category,Form,Strength,Pack_Size,Supplier,Unit_Cost,Unit_Price,Current_Stock,Reorder_Level,Avg_Daily_Sales,Expiry_Date,Snapshot_Date
+SKU-0001,M0001,Paracetamol,Analgesic,Tablets,500mg,10s strip,CureWell Logistics,0.48,0.69,422,2095,149.7,2028-05-30,2026-11-04
+SKU-0002,M0002,Paracetamol,Analgesic,Tablets,500mg,100s bottle,HealthLine Traders,2.56,3.77,1476,2549,182.1,2028-02-01,2026-11-04
+SKU-0003,M0003,Paracetamol,Analgesic,Tablets,650mg,10s strip,PrimeMed Distributors,0.54,0.75,10770,2273,162.4,2028-03-21,2026-11-04
+SKU-0004,M0004,Paracetamol,Analgesic,Tablets,650mg,100s bottle,VitalSource Pharma,2.38,3.84,13420,3052,218.0,2027-04-24,2026-11-04
+SKU-0005,M0005,Ibuprofen,Analgesic,Tablets,200mg,10s strip,Apex Drug House,2.72,4.16,9736,1821,130.1,2027-08-26,2026-11-04
+SKU-0006,M0006,Ibuprofen,Analgesic,Tablets,200mg,100s bottle,VitalSource Pharma,3.14,5.46,259,662,47.3,2027-12-14,2026-11-04
+SKU-0007,M0007,Ibuprofen,Analgesic,Tablets,400mg,10s strip,NovaPharm Supply,2.26,3.54,13822,2857,204.1,2027-08-31,2026-11-04
+SKU-0008,M0008,Ibuprofen,Analgesic,Tablets,400mg,100s bottle,CureWell Logistics,3.39,6.28,5580,2006,143.3,2028-04-22,2026-11-04
+SKU-0009,M0009,Aspirin,Analgesic,Tablets,75mg,10s strip,HealthLine Traders,1.26,1.97,8513,1754,125.3,2027-06-04,2026-11-04
+SKU-0010,M0010,Aspirin,Analgesic,Tablets,75mg,100s bottle,CarePoint Supplies,1.17,1.61,669,2702,193.0,2027-09-09,2026-11-04
+SKU-0011,M0011,Aspirin,Analgesic,Tablets,150mg,10s strip,Apex Drug House,0.58,0.87,18411,1444,103.2,2028-05-12,2026-11-04
+SKU-0012,M0012,Aspirin,Analgesic,Tablets,150mg,100s bottle,NovaPharm Supply,1.97,3.55,2004,505,36.1,2027-06-28,2026-11-04
+SKU-0013,M0013,Diclofenac,Analgesic,Tablets,50mg,10s strip,NovaPharm Supply,1.38,2.4,0,1169,83.5,2027-09-22,2026-11-04
+SKU-0014,M0014,Tramadol,Analgesic,Capsules,50mg,10s strip,PrimeMed Distributors,0.42,0.75,3235,2135,152.5,2027-09-25,2026-11-04
+SKU-0015,M0015,Amoxicillin,Antibiotic,Capsules,250mg,10s strip,HealthLine Traders,1.31,1.92,2334,1064,76.0,2028-03-07,2026-11-04
+SKU-0016,M0016,Amoxicillin,Antibiotic,Capsules,250mg,100s bottle,CureWell Logistics,1.28,1.9,3176,1227,87.7,2028-06-14,2026-11-04
+SKU-0017,M0017,Amoxicillin,Antibiotic,Capsules,500mg,10s strip,NovaPharm Supply,2.74,3.71,1183,956,68.3,2027-05-31,2026-11-04
+SKU-0018,M0018,Amoxicillin,Antibiotic,Capsules,500mg,100s bottle,PrimeMed Distributors,3.32,4.21,748,1080,77.2,2027-05-25,2026-11-04
+SKU-0019,M0019,Azithromycin,Antibiotic,Tablets,250mg,6s strip,Apex Drug House,6.16,8.49,622,1191,85.1,2027-10-04,2026-11-04
+SKU-0020,M0020,Azithromycin,Antibiotic,Tablets,250mg,10s strip,PrimeMed Distributors,4.84,6.05,270,457,32.7,2028-03-15,2026-11-04
+SKU-0021,M0021,Azithromycin,Antibiotic,Tablets,500mg,6s strip,MediCore Distributors,2.57,3.55,0,884,63.2,2027-09-08,2026-11-04
+SKU-0022,M0022,Azithromycin,Antibiotic,Tablets,500mg,10s strip,CarePoint Supplies,6.63,11.29,103,362,25.9,2028-03-26,2026-11-04
+SKU-0023,M0023,Ciprofloxacin,Antibiotic,Tablets,250mg,10s strip,PrimeMed Distributors,2.81,3.96,2170,656,46.9,2027-09-10,2026-11-04
+SKU-0024,M0024,Ciprofloxacin,Antibiotic,Tablets,500mg,10s strip,MediCore Distributors,6.83,10.27,798,183,13.1,2027-05-04,2026-11-04
+SKU-0025,M0025,Doxycycline,Antibiotic,Capsules,100mg,10s strip,CarePoint Supplies,6.59,11.34,4637,879,62.8,2028-05-31,2026-11-04
+SKU-0026,M0026,Metronidazole,Antibiotic,Tablets,200mg,10s strip,MediCore Distributors,2.77,3.61,1381,1066,76.2,2027-02-20,2026-11-04
+SKU-0027,M0027,Metronidazole,Antibiotic,Tablets,400mg,10s strip,NovaPharm Supply,2.17,3.57,1760,992,70.9,2028-01-08,2026-11-04
+SKU-0028,M0028,Cephalexin,Antibiotic,Capsules,250mg,10s strip,Apex Drug House,4.96,6.33,1402,1026,73.3,2027-05-21,2026-11-04
+SKU-0029,M0029,Cephalexin,Antibiotic,Capsules,500mg,10s strip,PrimeMed Distributors,4.05,6.99,5928,666,47.6,2028-03-19,2026-11-04
+SKU-0030,M0030,Fluconazole,Antifungal,Tablets,150mg,4s strip,NovaPharm Supply,2.07,3.86,984,98,7.0,2027-06-04,2026-11-04
+SKU-0031,M0031,Cetirizine,Antihistamine,Tablets,10mg,10s strip,PrimeMed Distributors,2.96,4.22,7986,649,46.4,2027-11-04,2026-11-04
+SKU-0032,M0032,Cetirizine,Antihistamine,Tablets,10mg,100s bottle,PrimeMed Distributors,0.66,0.85,539,334,23.9,2027-08-08,2026-11-04
+SKU-0033,M0033,Loratadine,Antihistamine,Tablets,10mg,10s strip,CureWell Logistics,2.47,3.58,214,369,26.4,2027-11-25,2026-11-04
+SKU-0034,M0034,Fexofenadine,Antihistamine,Tablets,120mg,10s strip,NovaPharm Supply,0.78,1.1,205,547,39.1,2027-08-18,2026-11-04
+SKU-0035,M0035,Fexofenadine,Antihistamine,Tablets,180mg,10s strip,NovaPharm Supply,3.68,6.58,677,1136,81.2,2027-12-27,2026-11-04
+SKU-0036,M0036,Chlorpheniramine,Antihistamine,Tablets,4mg,10s strip,MediCore Distributors,2.86,5.17,1947,492,35.2,2027-03-19,2026-11-04
+SKU-0037,M0037,Metformin,Antidiabetic,Tablets,500mg,10s strip,Apex Drug House,17.59,25.28,2856,833,59.5,2028-01-14,2026-11-04
+SKU-0038,M0038,Metformin,Antidiabetic,Tablets,500mg,100s bottle,PrimeMed Distributors,7.26,9.69,1251,308,22.0,2028-06-08,2026-11-04
+SKU-0039,M0039,Metformin,Antidiabetic,Tablets,850mg,10s strip,CarePoint Supplies,17.87,27.16,1611,761,54.4,2028-06-03,2026-11-04
+SKU-0040,M0040,Metformin,Antidiabetic,Tablets,850mg,100s bottle,CarePoint Supplies,12.65,17.03,23263,2098,149.9,2028-01-13,2026-11-04
+SKU-0041,M0041,Metformin,Antidiabetic,Tablets,1000mg,10s strip,HealthLine Traders,4.48,8.41,5192,1442,103.0,2028-03-14,2026-11-04
+SKU-0042,M0042,Metformin,Antidiabetic,Tablets,1000mg,100s bottle,VitalSource Pharma,17.12,27.34,4053,831,59.4,2028-06-13,2026-11-04
+SKU-0043,M0043,Glimepiride,Antidiabetic,Tablets,1mg,10s strip,VitalSource Pharma,20.07,28.91,628,296,21.2,2027-11-02,2026-11-04
+SKU-0044,M0044,Glimepiride,Antidiabetic,Tablets,2mg,10s strip,CarePoint Supplies,17.2,23.27,10151,1913,136.7,2027-12-08,2026-11-04
+SKU-0045,M0045,Sitagliptin,Antidiabetic,Tablets,50mg,10s strip,MediCore Distributors,21.73,38.16,961,225,16.1,2027-11-27,2026-11-04
+SKU-0046,M0046,Sitagliptin,Antidiabetic,Tablets,100mg,10s strip,NovaPharm Supply,14.83,25.6,2577,1043,74.5,2027-06-21,2026-11-04
+SKU-0047,M0047,Insulin Glargine,Antidiabetic,Injection,100IU/ml,3ml pen,Apex Drug House,19.05,26.61,1594,352,25.2,2027-08-09,2026-11-04
+SKU-0048,M0048,Atorvastatin,Cardiovascular,Tablets,10mg,10s strip,CarePoint Supplies,5.8,9.69,2074,876,62.6,2027-02-12,2026-11-04
+SKU-0049,M0049,Atorvastatin,Cardiovascular,Tablets,10mg,100s bottle,Apex Drug House,1.61,2.52,2390,1052,75.2,2027-05-27,2026-11-04
+SKU-0050,M0050,Atorvastatin,Cardiovascular,Tablets,20mg,10s strip,MediCore Distributors,6.06,9.93,518,1555,111.1,2027-11-15,2026-11-04
+SKU-0051,M0051,Atorvastatin,Cardiovascular,Tablets,20mg,100s bottle,MediCore Distributors,2.23,3.75,249,718,51.3,2027-08-10,2026-11-04
+SKU-0052,M0052,Atorvastatin,Cardiovascular,Tablets,40mg,10s strip,CarePoint Supplies,7.91,12.57,2169,1800,128.6,2028-03-07,2026-11-04
+SKU-0053,M0053,Atorvastatin,Cardiovascular,Tablets,40mg,100s bottle,NovaPharm Supply,4.52,7.43,2009,1286,91.9,2028-05-10,2026-11-04
+SKU-0054,M0054,Amlodipine,Cardiovascular,Tablets,2.5mg,10s strip,NovaPharm Supply,1.35,2.42,8879,2083,148.8,2027-02-18,2026-11-04
+SKU-0055,M0055,Amlodipine,Cardiovascular,Tablets,5mg,10s strip,CureWell Logistics,2.54,4.26,3557,1383,98.8,2027-04-15,2026-11-04
+SKU-0056,M0056,Amlodipine,Cardiovascular,Tablets,10mg,10s strip,MediCore Distributors,3.33,4.9,367,1636,116.9,2027-07-15,2026-11-04
+SKU-0057,M0057,Losartan,Cardiovascular,Tablets,25mg,10s strip,CarePoint Supplies,1.21,1.58,5490,1741,124.4,2028-04-20,2026-11-04
+SKU-0058,M0058,Losartan,Cardiovascular,Tablets,50mg,10s strip,MediCore Distributors,2.9,4.24,1425,488,34.9,2027-11-27,2026-11-04
+SKU-0059,M0059,Metoprolol,Cardiovascular,Tablets,25mg,10s strip,VitalSource Pharma,1.74,2.2,724,1058,75.6,2028-02-03,2026-11-04
+SKU-0060,M0060,Metoprolol,Cardiovascular,Tablets,50mg,10s strip,HealthLine Traders,8.23,12.16,10191,1244,88.9,2027-09-09,2026-11-04
+SKU-0061,M0061,Clopidogrel,Cardiovascular,Tablets,75mg,10s strip,PrimeMed Distributors,1.36,2.09,1862,516,36.9,2027-06-01,2026-11-04
+SKU-0062,M0062,Enalapril,Cardiovascular,Tablets,5mg,10s strip,VitalSource Pharma,7.44,12.45,3615,1122,80.2,2028-01-24,2026-11-04
+SKU-0063,M0063,Enalapril,Cardiovascular,Tablets,10mg,10s strip,VitalSource Pharma,1.23,2.04,312,1587,113.4,2028-06-05,2026-11-04
+SKU-0064,M0064,Salbutamol,Respiratory,Inhaler,100mcg,200 dose,NovaPharm Supply,10.13,17.07,2282,791,56.5,2027-11-02,2026-11-04
+SKU-0065,M0065,Budesonide,Respiratory,Inhaler,200mcg,200 dose,Apex Drug House,10.76,17.77,165,672,48.0,2027-10-25,2026-11-04
+SKU-0066,M0066,Montelukast,Respiratory,Tablets,10mg,10s strip,CarePoint Supplies,3.94,6.66,2035,893,63.8,2027-10-23,2026-11-04
+SKU-0067,M0067,Ambroxol,Respiratory,Syrup,30mg/5ml,60ml bottle,Apex Drug House,11.05,14.87,210,317,22.7,2027-08-15,2026-11-04
+SKU-0068,M0068,Ambroxol,Respiratory,Syrup,30mg/5ml,150ml bottle,CarePoint Supplies,6.72,12.03,989,904,64.6,2026-12-11,2026-11-04
+SKU-0069,M0069,Omeprazole,Gastrointestinal,Capsules,20mg,10s strip,CureWell Logistics,2.8,4.48,3043,1311,93.7,2026-12-24,2026-11-04
+SKU-0070,M0070,Pantoprazole,Gastrointestinal,Tablets,40mg,10s strip,MediCore Distributors,4.92,6.96,1402,1030,73.6,2027-09-24,2026-11-04
+SKU-0071,M0071,Ranitidine,Gastrointestinal,Tablets,150mg,10s strip,PrimeMed Distributors,4.02,6.22,135,228,16.3,2028-01-07,2026-11-04
+SKU-0072,M0072,Domperidone,Gastrointestinal,Tablets,10mg,10s strip,Apex Drug House,3.87,7.09,11737,1384,98.9,2028-04-23,2026-11-04
+SKU-0073,M0073,Vitamin C,Vitamins & Supplements,Tablets,500mg,10s strip,VitalSource Pharma,3.11,4.79,1368,466,33.3,2027-08-31,2026-11-04
+SKU-0074,M0074,Vitamin C,Vitamins & Supplements,Tablets,500mg,20s tube,HealthLine Traders,2.79,4.52,4236,824,58.9,2028-05-21,2026-11-04
+SKU-0075,M0075,Vitamin C,Vitamins & Supplements,Tablets,1000mg,10s strip,CarePoint Supplies,3.98,6.77,121,553,39.5,2026-12-01,2026-11-04
+SKU-0076,M0076,Vitamin C,Vitamins & Supplements,Tablets,1000mg,20s tube,CureWell Logistics,4.12,7.28,471,1829,130.7,2027-08-15,2026-11-04
+SKU-0077,M0077,Vitamin D3,Vitamins & Supplements,Capsules,60000IU,4s strip,NovaPharm Supply,1.45,2.11,4777,1198,85.6,2028-05-10,2026-11-04
+SKU-0078,M0078,Calcium + D3,Vitamins & Supplements,Tablets,500mg,10s strip,PrimeMed Distributors,5.45,9.81,1277,1853,132.4,2028-06-11,2026-11-04
+SKU-0079,M0079,Iron + Folic Acid,Vitamins & Supplements,Tablets,100mg,10s strip,CureWell Logistics,4.14,6.73,711,249,17.8,2028-06-18,2026-11-04
+SKU-0080,M0080,Multivitamin,Vitamins & Supplements,Tablets,standard,10s strip,VitalSource Pharma,5.28,7.7,694,425,30.4,2028-01-12,2026-11-04
+SKU-0081,M0081,Multivitamin,Vitamins & Supplements,Tablets,standard,30s bottle,CarePoint Supplies,1.79,2.42,3495,1460,104.3,2026-12-29,2026-11-04
+SKU-0082,M0082,Zinc,Vitamins & Supplements,Tablets,50mg,10s strip,VitalSource Pharma,4.58,8.0,0,1750,125.0,2027-01-19,2026-11-04
+SKU-0083,M0083,Clotrimazole,Dermatological,Cream,1%,30g tube,CureWell Logistics,6.66,11.59,383,137,9.8,2026-11-13,2026-11-04
+SKU-0084,M0084,Mupirocin,Dermatological,Ointment,2%,15g tube,PrimeMed Distributors,6.06,9.67,155,135,9.7,2027-05-20,2026-11-04
+SKU-0085,M0085,Ondansetron,Other,Tablets,4mg,10s strip,Apex Drug House,7.73,12.78,94,177,12.7,2026-11-23,2026-11-04
+SKU-0086,M0086,Gabapentin,Other,Capsules,300mg,10s strip,Apex Drug House,11.98,18.7,4106,490,35.0,2028-01-30,2026-11-04
+SKU-0087,M0087,Sertraline,Other,Tablets,50mg,10s strip,CarePoint Supplies,8.44,13.23,8353,604,43.2,2027-10-03,2026-11-04
+SKU-0088,M0088,Thyroxine,Other,Tablets,50mcg,10s strip,PrimeMed Distributors,2.96,5.29,2588,638,45.6,2028-05-28,2026-11-04
+SKU-0089,M0089,Thyroxine,Other,Tablets,100mcg,10s strip,CarePoint Supplies,8.01,14.6,323,168,12.0,2027-09-01,2026-11-04
+SKU-0090,M0090,Prednisolone,Other,Tablets,5mg,10s strip,PrimeMed Distributors,6.2,11.52,398,358,25.6,2027-04-29,2026-11-04
+SKU-0091,M0091,Prednisolone,Other,Tablets,10mg,10s strip,CureWell Logistics,8.97,15.82,120,190,13.6,2028-04-21,2026-11-04
+SKU-0092,M0092,Albendazole,Other,Tablets,400mg,1s strip,CureWell Logistics,3.51,5.21,105,499,35.7,2028-04-15,2026-11-04
+SKU-0093,M0093,ORS,Other,Sachets,standard,10s box,CureWell Logistics,8.57,15.8,1356,340,24.3,2028-04-27,2026-11-04
+SKU-0094,M0094,Carboxymethylcellulose,Other,Eye Drops,0.5%,10ml bottle,CarePoint Supplies,7.21,9.44,620,205,14.7,2027-08-31,2026-11-04
+SKU-0095,M0095,Paracetamol Syrup,Analgesic,Syrup,120mg/5ml,60ml bottle,PrimeMed Distributors,3.46,5.39,12190,2791,199.4,2028-03-04,2026-11-04
+SKU-0096,M0096,Amoxicillin Syrup,Antibiotic,Syrup,125mg/5ml,60ml bottle,MediCore Distributors,1.89,3.56,2963,562,40.2,2028-03-06,2026-11-04
+SKU-0097,M0097,Cetirizine Syrup,Antihistamine,Syrup,5mg/5ml,60ml bottle,MediCore Distributors,1.22,1.61,647,163,11.7,2027-02-14,2026-11-04
+SKU-0098,M0098,Cough Syrup,Respiratory,Syrup,standard,100ml bottle,CureWell Logistics,5.02,6.74,812,361,25.8,2027-10-30,2026-11-04
+SKU-0099,M0099,Insulin Aspart,Antidiabetic,Injection,100IU/ml,3ml pen,HealthLine Traders,21.35,30.86,5513,1104,78.9,2028-05-13,2026-11-04
+SKU-0100,M0100,Gliclazide,Antidiabetic,Tablets,40mg,10s strip,CureWell Logistics,2.56,4.54,1363,284,20.3,2027-08-09,2026-11-04
+SKU-0101,M0101,Gliclazide,Antidiabetic,Tablets,80mg,10s strip,VitalSource Pharma,16.5,23.93,3492,1090,77.9,2027-01-08,2026-11-04
+SKU-0102,M0102,Rosuvastatin,Cardiovascular,Tablets,10mg,10s strip,CureWell Logistics,2.69,4.36,2355,607,43.4,2028-04-08,2026-11-04
+SKU-0103,M0103,Rosuvastatin,Cardiovascular,Tablets,20mg,10s strip,MediCore Distributors,7.74,14.43,790,278,19.9,2027-03-13,2026-11-04
+SKU-0104,M0104,Telmisartan,Cardiovascular,Tablets,40mg,10s strip,Apex Drug House,8.82,11.12,3813,767,54.8,2027-03-13,2026-11-04
+SKU-0105,M0105,Levocetirizine,Antihistamine,Tablets,5mg,10s strip,MediCore Distributors,3.97,6.64,95,264,18.9,2027-02-05,2026-11-04
+SKU-0106,M0106,Dexamethasone,Other,Tablets,0.5mg,10s strip,PrimeMed Distributors,3.62,6.7,1723,494,35.3,2026-12-19,2026-11-04
